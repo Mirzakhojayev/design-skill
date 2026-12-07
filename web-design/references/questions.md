@@ -56,7 +56,7 @@ Ask only when the user attached nothing and the project has no assets.
 | --- | --- |
 | I'll attach images | Logo, photos or product screenshots. The page will lead with them. |
 | I have real details | Real numbers, quotes, prices or names to include. Paste them in your reply. |
-| Make it all up (recommended) | I'll source free images and write realistic content, and list everything that should be replaced before launch. |
+| Make it all up (recommended) | I'll write realistic content and use free images where good ones exist, or build the visuals, and list everything to replace before launch. |
 
 If they choose to attach, wait for the files before step 4. That is the only time the run pauses after the question round.
 

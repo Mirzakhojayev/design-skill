@@ -6,7 +6,7 @@ These are the marks of an AI-generated page: choices so common in model output t
 
 **Why a list isn't enough:** remove one default and the model drifts to the next most likely one. That's why the direction process ([directions.md](directions.md)) comes first. This list catches what slips through; it doesn't create a design.
 
-The ID after each item is what `lint.mjs` reports. Items without an ID are checked in the plan review (step 6) and by the reviewers.
+The ID after each item is what `lint.mjs` reports. Items without an ID are checked in the plan review (step 7) and by the reviewers.
 
 ## Color
 

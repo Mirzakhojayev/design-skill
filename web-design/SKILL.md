@@ -21,7 +21,7 @@ These hold for every run and override anything else in this skill except the use
 1. **Ask once, up front, never mid-run.** One question round at the start (see step 3). After that, decide and keep going. Questions mid-run stall an expensive job and hand design decisions back to the user.
 2. **The user's words win.** An explicit instruction from the user beats this skill's defaults, level settings and slop list. If they ask for a purple gradient, they get one. Don't argue; note it in the design notes.
 3. **Finish the job.** Deliver a working page, not a plan or a mockup description. Every link, button and form state works or is clearly marked as a stub.
-4. **Real first, generated when missing.** Use the user's real content, images and proof when they exist. When they don't, generate realistic content so the page looks finished, and disclose it (see [copy.md](references/copy.md)).
+4. **Real first, generated when missing.** Use the user's real content, images and proof when they exist. When they don't, generate realistic content so the page looks finished, and list every generated fact (names, prices, dates, addresses and quotes alike) for the user to replace (see [copy.md](references/copy.md)).
 5. **Free images only.** Never use paid or licensed stock unless the user explicitly says to. See [imagery.md](references/imagery.md).
 6. **Every loop has a cap.** The hero review runs at most twice, the page review once. A run always ends with a delivered page.
 
@@ -52,7 +52,7 @@ Scripts live in this skill's `scripts/` folder; `<skill-dir>` below means the fo
 
 ## The full run
 
-Work through these in order. Steps 2, 4 and 6 are private work: write them to `.web-design/notes.md` in the project (create it), not to the user. The file keeps the brief, direction and plan in one place for the reviewers and for later steps.
+Work through these in order. Steps 2, 4, 6 and 7 are private work: write them to `.web-design/notes.md` in the project (create it), not to the user. The file keeps the brief, direction and plan in one place for the reviewers and for later steps.
 
 ### 1. Pre-flight
 
@@ -91,21 +91,23 @@ Output, in `.web-design/notes.md`: the chosen world, the first-screen idea, the 
 
 Read [copy.md](references/copy.md). Write every word on the page before any layout: headline, subhead, actions, section headings, body, proof, footer, form labels and errors. Layout serves words; words written into a layout come out as filler.
 
-### 6. Plan the system, then review the plan
+### 6. Source the images
+
+Read [imagery.md](references/imagery.md) and get the images before planning the layout: the user's assets, then generated images or free photos, then built visuals. Imagery carries most of a page's first impression, so give this step real effort.
+
+This comes before the plan on purpose. A layout drawn around a photo you then can't find has to be redesigned mid-build. Look at every candidate image before you accept it, and record in `.web-design/notes.md` what you actually have: each image with its file, subject and source, or "no photos: built visuals" and what you'll build instead. The plan in step 7 is designed around that list, never around images you hope to find.
+
+### 7. Plan the system, then review the plan
 
 Read [craft-type-color.md](references/craft-type-color.md) and [craft-layout-motion.md](references/craft-layout-motion.md), then write a compact plan:
 
 - 4–6 colors, each with a name from the direction's world (`--harbor`, `--chalk`, not `--gray-700`), a hex value and a role
 - Typefaces with roles (display, text, utility), sizes and the scale ratio
-- An ASCII wireframe of every section at desktop width
-- The signature, the motion moment and the image plan
+- An ASCII wireframe of every section at desktop width, with each image slot filled from the step 6 list
+- The signature and the motion moment
 - Three principles in plain words for this page
 
 Then review the plan against the brief and [slop.md](references/slop.md). For each part ask: would a neighbouring prompt get this too? Revise anything that would, and note what changed. A plan is far cheaper to fix than a page.
-
-### 7. Source the images
-
-Read [imagery.md](references/imagery.md) and get the images before building: the user's assets, then free photos or generated images, then built visuals. Imagery carries most of a page's first impression, so give this step real effort. Never leave an empty box or a gray placeholder.
 
 ### 8. Build the hero and review it blind
 
@@ -140,7 +142,7 @@ Fix everything ranked `must` in one batch, plus as many `should` items as are qu
 **Direction:** <world> — <one sentence on why it fits this audience>
 **Level:** <level> (<chosen by user | default>)
 **Signature:** <the one thing a visitor will remember>
-**Generated content to replace before launch:** <each quote, number, logo or name you generated, or "none">
+**Generated content to replace before launch:** <every fact you generated: quotes, numbers, names, prices, dates, contact details, stubs; or "none". The full list with locations is in PRODUCT.md>
 **Images:** <source of each image, license if any; generated images marked>
 **Fallbacks used:** <any capability that was missing, or "none">
 **What would make it better:** <the one or two real assets or facts the user could supply>
@@ -166,11 +168,11 @@ Read each file at the step named; don't preload them all.
 | [references/questions.md](references/questions.md) | Step 3, and whenever you need a level's settings |
 | [references/directions.md](references/directions.md) | Step 4 |
 | [references/copy.md](references/copy.md) | Step 5, and for any copy change on the light path |
-| [references/craft-type-color.md](references/craft-type-color.md) | Step 6, before choosing fonts or colors |
-| [references/craft-layout-motion.md](references/craft-layout-motion.md) | Step 6, before the wireframe or any animation |
-| [references/imagery.md](references/imagery.md) | Step 7, and whenever an image is needed |
+| [references/imagery.md](references/imagery.md) | Step 6, and whenever an image is needed |
+| [references/craft-type-color.md](references/craft-type-color.md) | Step 7, before choosing fonts or colors |
+| [references/craft-layout-motion.md](references/craft-layout-motion.md) | Step 7, before the wireframe or any animation |
 | [references/floor.md](references/floor.md) | Before writing any UI code (step 8, light path) |
-| [references/slop.md](references/slop.md) | Step 6 plan review, and before delivery |
+| [references/slop.md](references/slop.md) | Step 7 plan review, and before delivery |
 | [references/review.md](references/review.md) | Steps 8 and 10, to brief the reviewers |
 | [references/edits.md](references/edits.md) | Light path only |
 | [assets/DESIGN.template.md](assets/DESIGN.template.md), [assets/PRODUCT.template.md](assets/PRODUCT.template.md) | Step 11 |

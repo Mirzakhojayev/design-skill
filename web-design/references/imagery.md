@@ -7,12 +7,32 @@ Images carry most of a website's first impression. A strong photograph or a stri
 Go down this list and stop at the first that gives you images worthy of the page:
 
 1. **The user's own assets**: attached files, images already in the project, the product itself.
-2. **Free sources** (no payment, licenses that allow commercial use):
-   - **Image generation**, if your environment has an image-generation tool. Best when the subject is specific and no real photo fits.
-   - **Free photo libraries**: Unsplash and Pexels (free for commercial use, no attribution required but appreciated); Wikimedia Commons and Openverse (check each image's license; credit when the license asks).
-3. **Built visuals**, made in HTML, CSS, SVG or canvas: the product's real UI built live, typographic compositions, diagrams, maps, patterns and illustrations drawn from the direction's world.
+2. **Image generation**, if your environment has an image-generation tool. Best when the subject is specific (this studio, this city, this product) and no real photo would match it.
+3. **Open-license image APIs**, which are built for programs to query: Openverse (`api.openverse.org/v1/images/?q=...&license_type=commercial`) and the Wikimedia Commons API. Each result carries its license and creator; credit when the license asks (CC BY, CC BY-SA).
+4. **Free photo sites** (Unsplash, Pexels): good photos, but they often block scripted downloads. Use them when you can fetch the actual image file.
+5. **Built visuals**, made in HTML, CSS, SVG or canvas: the product's real UI built live, typographic compositions, diagrams, maps, patterns and illustrations drawn from the direction's world.
 
 **Paid or licensed stock (Getty, Adobe Stock, Shutterstock and similar) only when the user explicitly asks.** Don't suggest it, and don't use watermarked previews.
+
+## Getting the files
+
+Finding a photo page is not the same as having the image. Before you plan around a photo:
+
+- **Download it into `assets/` and check it's an image.** If the file turns out to be an HTML page ("checking your browser", a login, an error), the site blocked the download. Don't try to get around the block; move to the next source.
+- **Go easy on any one site.** Download a few candidates, not dozens in a burst. Open-license APIs rate-limit fast and start returning error pages.
+- **Look at every candidate** before accepting it (view it, or make a contact sheet of several). A title or search snippet tells you nothing about crop, light or what's in the background.
+- **Resize to the slot.** Save roughly twice the largest display width (about 1600–2400 px for a full-width image, 1000–1200 px for a half-width one), not the original 6000 px file.
+
+## Reject off-brief photos
+
+A free photo that shows a different place, era, practice or kind of customer than the brief is worse than no photo. An outdoor village wheel standing in for an Edinburgh evening class tells visitors the page is fake, and a tight crop doesn't fix it: the light, the hands and the background still give it away. Reject a photo when:
+
+- it shows a different setting than the business (country, indoors vs outdoors, home vs studio, rural vs city)
+- it shows a different practice or product (the wrong kind of wheel, a different dish, another model of device)
+- the people in it would be mistaken for this business's staff or customers when they aren't
+- its brand marks, signs or text are visible and belong to someone else
+
+When nothing fits, build the visual instead (below) and say in the design notes that real photos of the place, people or product would lift the page. That is a better result than a wrong picture.
 
 ## Rules for every image
 

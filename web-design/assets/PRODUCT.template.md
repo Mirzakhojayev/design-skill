@@ -27,7 +27,7 @@ so the question round doesn't ask again. Mark each line (stated) if the user sai
 
 ## Generated content still to replace
 
-<Every quote, figure, logo and name the skill generated, with where it appears on the page. Remove each line once replaced with real content.>
+<Every fact the skill generated (quotes, figures, logos, names, prices, dates, schedules, contact details, product facts, stubs such as a demo form), with where it appears on the page. Remove each line once replaced with real content.>
 
 ## Constraints
 

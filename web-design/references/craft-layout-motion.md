@@ -1,6 +1,6 @@
 # Craft: layout and motion
 
-Read before drawing the wireframe in step 6, and before writing any animation.
+Read before drawing the wireframe in step 7, and before writing any animation.
 
 ## Layout
 

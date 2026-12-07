@@ -45,18 +45,29 @@ These words and patterns mark copy as machine-written. Don't use them unless the
 - **Structures:** "It's not just X, it's Y"; three adjectives in a row ("fast, simple, powerful"); a rhetorical question as the headline; every sentence ending in an exclamation mark
 - **Decoration:** emoji in headings or buttons; a dash-separated punchline in every sentence
 
-## Proof: real first, generated when missing
+## Generated content: real first, generated when missing
 
-Proof (testimonials, numbers, customer logos, press quotes, ratings) makes a page credible and finished. Use the user's real proof whenever it exists.
+Use the user's real content whenever it exists. When it doesn't, generate what the page needs so it looks finished, and make every generated fact easy to find and replace.
 
-When it doesn't, generate it so the page looks complete, and make it easy to find and replace:
+**What counts as generated:** any fact the user didn't give you. That is more than testimonials:
 
-- Write it to be plausible for this business: modest specific numbers ("312 orders shipped in March"), quotes that sound like one person talking about one thing.
-- Mark every generated piece in the code with `data-generated` (e.g. `<blockquote data-generated>`), so it can be found with a search.
-- List each one in the design notes under "Generated content to replace before launch".
-- Use invented names for people and companies. Never attribute a quote to a real, identifiable person, and never use a real company's logo as a customer.
+| Kind | Examples |
+| --- | --- |
+| Proof | Testimonials, ratings, customer logos, press quotes, usage numbers ("312 orders shipped in March") |
+| Identity | The business name if none was given, people's names and roles, bios |
+| Contact and place | Address, phone, email, opening hours, directions |
+| Offer | Prices, plans, schedules, dates, availability, delivery times, guarantees |
+| Product facts | Features, specs, materials, integrations the user didn't state |
 
-Why the marking matters: generated proof is fine in a design, but invented testimonials left on a live site mislead visitors and can break consumer-protection rules on fake reviews. Marking keeps the page beautiful and the handoff honest.
+Rules:
+
+- **Plausible and modest.** Write facts that could be true of this business: specific, small numbers; quotes that sound like one person talking about one thing; prices in the local currency and range.
+- **Invented names only.** Never attribute a quote to a real, identifiable person, and never show a real company's logo as a customer. Use reserved placeholders for contact details that must not reach a real person: `example.com` addresses, phone numbers from a range reserved for drama (e.g. UK 07700 900xxx, US 555-01xx).
+- **Mark proof in the code** with `data-generated` (e.g. `<blockquote data-generated>`), so it can be found with a search. Proof matters most because fake reviews mislead visitors and can break consumer-protection rules.
+- **List every generated fact**, of every kind above, in `PRODUCT.md` under "Generated content still to replace" with where it appears, and summarise it in the design notes. That list is the user's launch checklist.
+- **Disclose in the handoff, not on the page.** Don't print notes like "demo form" or "sample address" in the visible page: visitors and reviewers read them as broken. Stubs get a code comment and a `data-stub` attribute, plus a line in the list.
+
+Why this matters: generated content is fine in a design, but a made-up price, date or address left on a live site misleads customers as surely as a fake review. The list keeps the page beautiful and the handoff honest.
 
 ## Microcopy
 

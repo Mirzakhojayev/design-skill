@@ -1,6 +1,6 @@
 # Craft: typography and color
 
-Read before writing the plan in step 6. This is the material the direction gets built from.
+Read before writing the plan in step 7. This is the material the direction gets built from.
 
 ## Typography
 
