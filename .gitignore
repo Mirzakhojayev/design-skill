@@ -1,3 +1,5 @@
 node_modules/
 .web-design/
 .DS_Store
+tests/
+TESTING.md
