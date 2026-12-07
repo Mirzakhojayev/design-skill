@@ -1,0 +1,66 @@
+# The slop list
+
+These are the marks of an AI-generated page: choices so common in model output that visitors now read them as "made by AI". Each was named independently by several of the most-used design skills. They are **enforced**: none ships unless the user's own words ask for it.
+
+**How a ban is unlocked:** only by the user's explicit words in the prompt or a later message ("use Inter", "I want a purple gradient"). Your own judgment, the direction, or the level never unlocks one. When the user unlocks a ban, use it well and note it in the design notes.
+
+**Why a list isn't enough:** remove one default and the model drifts to the next most likely one. That's why the direction process ([directions.md](directions.md)) comes first. This list catches what slips through; it doesn't create a design.
+
+The ID after each item is what `lint.mjs` reports. Items without an ID are checked in the plan review (step 6) and by the reviewers.
+
+## Color
+
+| Tell | Why it reads as AI | Instead | ID |
+| --- | --- | --- | --- |
+| Purple-to-blue or violet gradients, violet glows, lavender accents | The single most recognized AI-page color; it came from early AI product branding and every model learned it | A palette from the direction's world | `slop/violet` |
+| Cream ground (near `#F4F1EA`) + high-contrast serif + terracotta accent (near `#D97757`) | Became the "tasteful" model default once purple was banned | Only if the direction's world is genuinely that, and then with a distinct type voice | `slop/cream-terracotta` |
+| Near-black ground (`#0A0A0A`–`#111`) with a single acid-green, lime or vermilion accent | The "dev tool" default | A dark palette that carries a hue from the world, not a neutral void plus neon | `slop/near-black-acid` |
+| Gradient text (`background-clip: text`) | Decoration standing in for hierarchy | Weight, size or a solid color | `slop/gradient-text` |
+| Gray text on colored backgrounds | Looks washed out and often fails contrast | Tint secondary text from the background hue | — |
+
+## Type
+
+| Tell | Why it reads as AI | Instead | ID |
+| --- | --- | --- | --- |
+| Inter, Roboto, Arial, Helvetica, Open Sans or the system font stack as the display or only face | The defaults every model reaches for; Space Grotesk and Poppins became the "alternative" defaults | Faces chosen for the subject ([craft-type-color.md](craft-type-color.md)) | `slop/default-font` |
+| One word in the headline set in italic, serif or a different color | The model's favourite way to fake emphasis | Let the whole headline carry the weight, or restructure it | `slop/headline-accent-word` |
+| A small tracked ALL-CAPS label (eyebrow) above every heading | Fills space and signals "template" | Delete it; the heading carries itself. One eyebrow in a whole page, with real information, at most | `slop/eyebrow` |
+| Middle-dot meta strings ("Design · Build · Ship") and arrows glued to link text ("Learn more →") | Filler rhythm | Real words; links styled as links | `slop/middot` |
+
+## Layout
+
+| Tell | Why it reads as AI | Instead | ID |
+| --- | --- | --- | --- |
+| Rows of identical rounded cards (icon + heading + text) as the page structure | The universal "features" block | Vary structure: a list, a table, a sequence, a diagram, one large item and several small | — |
+| Cards inside cards | Nesting with no meaning | One container level | `slop/nested-cards` |
+| Hero-metric block: huge number, small label, three stats, gradient accent | Fake dashboard energy | Numbers in sentences, or one real figure set large because it's the offer | — |
+| Section numbers (01 / 02 / 03) when the content isn't a sequence | Decoration pretending to be structure | Number only real steps | `slop/section-numbers` |
+| Everything centered, every section the same width and rhythm | No hierarchy, no pacing | Vary alignment, width and density between sections | — |
+| Logo strip of invented "trusted by" companies | Fake proof is obvious | Real customer logos, or no strip | — |
+
+## Surface
+
+| Tell | Why it reads as AI | Instead | ID |
+| --- | --- | --- | --- |
+| The same soft gray shadow (`0 4px 6px rgba(0,0,0,.1)` and friends) on everything | Default Tailwind look | One depth strategy for the page: borders, tints, or a few deliberate shadows | `slop/same-shadow` |
+| One border-radius on everything, regardless of size | No system | Radius scaled to element size, or a deliberate sharp system | — |
+| Glassmorphism (blur + translucency) as decoration | Trend residue | Only where something actually sits over imagery | `slop/glass` |
+| A colored bar down one side of a rounded card | Generated "callout" look | Full border, tint or a leading label | `slop/side-stripe` |
+| Blurry gradient blobs or orbs in the background | Filler for an empty hero | A real image or a real composition | `slop/blob` |
+
+## Motion
+
+| Tell | Why it reads as AI | Instead | ID |
+| --- | --- | --- | --- |
+| Fade-and-slide-up on every section as it scrolls in | Motion as wallpaper | One orchestrated moment ([craft-layout-motion.md](craft-layout-motion.md)) | `slop/scroll-fade-all` |
+| Hover lift or glow on every card | Noise; hover should mean "clickable" | Hover states only on interactive elements | — |
+| Elements animating in from `scale(0)` | Nothing in the real world appears from nothing | Start at `scale(0.95)` with opacity | `slop/scale-zero` |
+
+## Content
+
+| Tell | Why it reads as AI | Instead | ID |
+| --- | --- | --- | --- |
+| Emoji used as icons or in headings | Instant tell | An icon set, or no icon | `slop/emoji` |
+| Generic stock situations (handshakes, people pointing at laptops, glowing brains, circuit boards) | Says nothing about this business | Images of this subject ([imagery.md](imagery.md)) | — |
+| Buzzword copy (see [copy.md](copy.md), Banned phrasing) | Reads as machine-written | Specific claims in the subject's vernacular | `slop/buzzword` |
+| Sparkle ✨ icons and "AI-powered" badges | The visual cliché of AI products | Say what it does | `slop/sparkle` |

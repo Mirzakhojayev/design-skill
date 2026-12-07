@@ -1,0 +1,77 @@
+# The question round
+
+One round, at the start of a full run, before any design work. Never on the light path, never mid-run.
+
+## Why ask at all
+
+A full run is long and expensive. The one thing you can't infer from a short prompt is how far the user wants the design to go, and it's the costliest thing to guess wrong: a bold page for someone who wanted calm, or a safe page for someone who wanted to be impressed, wastes the whole run. A single short round removes that risk without turning the job into an interview.
+
+## Rules
+
+- **At most three questions**, in one card or one message. Each has a recommended default, marked as such.
+- **Skip what's already answered.** Check the prompt, attached files, `PRODUCT.md` and `DESIGN.md` first. "Make it wild" answers Q1. Attached photos answer Q2. A prompt that names its product and audience skips Q3.
+- **If nothing is left to ask, don't ask.** Say in one line which level and assumptions you're using, then start.
+- **Use a structured question tool if you have one** (a multiple-choice card). Otherwise ask in one plain message with numbered options, and say that replying "go" accepts the defaults.
+- **"You decide", "go", or no answer** means the defaults apply. In a run with nobody to answer (scheduled, headless, batch), don't wait: use the defaults and say so in the design notes.
+- **Never ask about colors, fonts or layout.** Those are your job. Asking hands the design back to the user.
+- **Write the answers to `PRODUCT.md`** at delivery, so the next run doesn't ask again.
+
+## Q1: How adventurous should the design be?
+
+Ask this unless the prompt already says. Phrase the options for a non-designer:
+
+| Option | Description to show the user |
+| --- | --- |
+| Classic | Polished and familiar. Easy for anyone to use, nothing that surprises. |
+| Distinctive (recommended) | Clearly made for your brand, still instantly easy to use. |
+| Bold | Unexpected and memorable, built around one strong idea. |
+| Experimental | Art-directed, award-site energy. Breaks conventions on purpose. |
+
+Map loose wording in prompts: "clean", "simple", "professional", "corporate" → Classic. "Modern", "nice", "good-looking" or nothing → Distinctive. "Stand out", "striking", "creative", "unique" → Bold. "Wild", "crazy", "award-winning", "Awwwards", "experimental", "art" → Experimental.
+
+### Level settings
+
+Each level changes concrete settings, so the answer changes the build, not just the tone of the notes. Read the row for the chosen level and apply it in steps 4–9.
+
+| Setting | Classic | Distinctive | Bold | Experimental |
+| --- | --- | --- | --- | --- |
+| Boldness budget | None; quality lives in craft | One signature in one place | Two or three places | The concept runs through the whole page |
+| Layout | Proven patterns, clear grid, symmetric sections allowed | Breaks the category template in one or two places | Concept-led; sections differ in structure | Unusual grids, overlaps, non-standard navigation allowed if still findable |
+| Type scale ratio | 1.2–1.25 | 1.25–1.333 | 1.333–1.5 | 1.5+ or deliberately extreme contrasts |
+| Display size (desktop hero) | 48–64 px | 56–88 px | 72–140 px | Whatever the concept needs, up to full-bleed type |
+| Palette | Tinted neutrals + one accent | Neutrals + one accent + one supporting color | Wider palette; color can carry whole sections | Color as a primary material; full-bleed fields, inversions |
+| Motion | Responds to the user only (hover, press, focus) | One orchestrated moment + responsive states | Several moments, scroll-linked reveals on key sections | Motion as a core material; scroll-driven scenes, cursor-aware effects |
+| Shaders, WebGL, 3D | No | Only if it is the signature and the subject earns it | Allowed where the subject supports it | Allowed; always with a static fallback |
+| Imagery | Clean, well-lit, conventional crops | Art-directed: consistent grade and crop | Large, cropped with intent, image-led sections | Images as composition: masks, collage, scale contrasts |
+| Words per screen | ~80 | ~60–80 | ~40–60 | As few as the concept allows |
+| Risk you may take with convention | None | Small | Real | Large, but every task still completable |
+
+The floor ([floor.md](floor.md)) is identical at every level: Experimental changes the look, never whether the page works.
+
+## Q2: What real material can the page use?
+
+Ask only when the user attached nothing and the project has no assets.
+
+| Option | Description to show the user |
+| --- | --- |
+| I'll attach images | Logo, photos or product screenshots. The page will lead with them. |
+| I have real details | Real numbers, quotes, prices or names to include. Paste them in your reply. |
+| Make it all up (recommended) | I'll source free images and write realistic content, and list everything that should be replaced before launch. |
+
+If they choose to attach, wait for the files before step 4. That is the only time the run pauses after the question round.
+
+## Q3: Only when the prompt is truly ambiguous
+
+Ask about the subject or audience only when the prompt names no product, or the audience could reasonably be two very different groups. Write the options from the prompt, never generic ones.
+
+- **No product named** ("make me a landing page"): propose three concrete subjects that fit any hints in the prompt, plus "Invent one for me (recommended)". Distinctive design comes from a real subject's industry, materials and vernacular, so never design for "a product".
+- **Ambiguous audience** ("a site for my bakery" might be for walk-in customers or wholesale buyers): offer the two or three readings, with the likelier one recommended.
+
+## Example card
+
+For the prompt "landing page for my pottery studio", with nothing attached:
+
+1. **How adventurous should the design be?** Classic · Distinctive (recommended) · Bold · Experimental
+2. **What real material can the page use?** I'll attach images · I have real details · Make it all up (recommended)
+
+Q3 is skipped: the product (a pottery studio) and the audience (people who buy or learn pottery) are clear enough to infer.
