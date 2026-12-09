@@ -2,7 +2,7 @@
 
 Rules that hold at every level, for every page. They are measurable on purpose: each one can be checked by a script, a screenshot or a quick read of the code, not by taste. Read this before writing any UI code.
 
-The ID after each rule is what `lint.mjs` (static checks) or `shot.mjs` (render audit) reports. Rules without an ID are checked by you and the reviewers.
+The ID after each rule is what `lint.js` (static checks) or `shot.mjs` (render audit) reports. Rules without an ID are checked by you and the reviewers.
 
 ## Accessibility
 
@@ -26,6 +26,19 @@ The ID after each rule is what `lint.mjs` (static checks) or `shot.mjs` (render 
 | `<meta name="viewport" content="width=device-width, initial-scale=1">` | Without it, mobile renders a shrunk desktop page | `floor/viewport` |
 | Layout holds from 320 to 1920 px; content max-width set so lines don't stretch | Real screens vary | screenshots |
 | Body text ≥ 16 px; line length 45–75 characters; line-height 1.4–1.7 for body | Readability | `audit/body-size` |
+
+## Complex UI & Mobile Resilience
+
+For heavy enterprise, SaaS, booking, and e-commerce builds (interactive workbenches, tables, `⌘K` palettes, calculators, drawers):
+
+| Component | Mandatory Floor Behavior |
+| --- | --- |
+| **Data tables at `390 px`** | Wrap every multi-column `<table>` in a local scroll container (`overflow-x: auto`) or stack rows cleanly into key-value blocks on mobile; never let a table push the page body into horizontal overflow. |
+| **Tabs & segmented controls** | Use semantic `role="tablist"`, `role="tab"`, `aria-selected`, `aria-controls`, and `role="tabpanel"`. Allow clean horizontal scroll (`overflow-x: auto; white-space: nowrap`) on mobile so tab strips never wrap into jagged multi-line stacks. |
+| **Modals, drawers & `⌘K` palettes** | Include `role="dialog"` and `aria-modal="true"`, focus the input or first interactive control on open, close on `Escape` and backdrop click, and restore focus cleanly on close. |
+| **Sticky split-screen panels** | Reset `position: sticky` to `position: static` below `1024 px` (once columns stack) so sticky rails or headers never overlap scrolling content on tablets and phones. |
+| **Forms & live calculators** | Bind field validation errors via `aria-invalid="true"` + `aria-describedby`, announce live price/TCO totals and submission receipts via `aria-live="polite"`, and never ship silent dead submit buttons. |
+| **Interactive `<canvas>` visuals** | Scale backing resolution by `window.devicePixelRatio` on init and `resize`, read palette colors from CSS custom properties (so light/dark theme switches re-render cleanly), and pause continuous `requestAnimationFrame` loops when `prefers-reduced-motion: reduce` is active. |
 
 ## Performance
 
