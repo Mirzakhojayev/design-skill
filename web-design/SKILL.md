@@ -3,7 +3,7 @@ name: web-design
 description: Designs and builds websites, landing pages and the UI sections that make them up (heroes, navs, pricing, forms, footers) so they look deliberately designed, not AI-generated. Use when asked to create, design, redesign, restyle or adjust a site, page or section, including small changes to a design it built, or when the user says a design looks generic, plain or AI-made. A new page gets one short round of questions, then a planned, reviewed build; a small edit gets a quick pass that keeps the existing design and checks quality. Not for dashboards, app screens, backend work or non-visual code.
 compatibility: Works in any agent that reads Agent Skills. Scripts need Node 18+; screenshots need Playwright with Chromium. Both are optional, with fallbacks.
 metadata:
-  version: "0.9.0"
+  version: "0.9.1"
 ---
 
 # Web Design
@@ -43,12 +43,12 @@ This skill runs in many agents and models. Use these capabilities if you have th
 | --- | --- | --- |
 | A structured question tool (multiple-choice card) | The question round | Ask the same questions in one plain message |
 | Sub-agents (a fresh context you can hand a task to) | Blind hero and page reviews | Review your own screenshots as a stranger would, using only the inputs the reviewer would get |
-| Shell with Node 18+ | `lint.mjs`, `deal.mjs`, `shot.mjs` | Apply the checks by reading the code against [floor.md](references/floor.md) and [slop.md](references/slop.md); pick directions yourself (step 4) |
+| Shell with Node 18+ | `lint.js`, `deal.mjs`, `shot.mjs` | Apply the checks by reading the code against [floor.md](references/floor.md) and [slop.md](references/slop.md); pick directions yourself (step 4) |
 | Playwright + Chromium | Screenshots and the render audit | Lint only, plus a careful read of the CSS at each breakpoint |
 | Image generation | Custom imagery | Free photo sources or built visuals ([imagery.md](references/imagery.md)) |
 | Web search / fetch | Finding free photos, checking facts about the client | Built visuals; ask nothing extra |
 
-Scripts live in this skill's `scripts/` folder; `<skill-dir>` below means the folder this `SKILL.md` is in. Run them with that path, for example `node <skill-dir>/scripts/lint.mjs index.html`. `lint.mjs` and `deal.mjs` need nothing but Node. If `shot.mjs` reports Playwright missing, run `npm install && npx playwright install chromium` once in `<skill-dir>/scripts/`; if that isn't possible, take the fallback. Keep run files (screenshots, deal history) in `.web-design/` in the project, and suggest adding it to `.gitignore`.
+Scripts live in this skill's `scripts/` folder; `<skill-dir>` below means the folder this `SKILL.md` is in. Run them with that path, for example `node <skill-dir>/scripts/lint.js index.html`. `lint.js` and `deal.mjs` need nothing but Node. If `shot.mjs` reports Playwright missing, run `npm install && npx playwright install chromium` once in `<skill-dir>/scripts/`; if that isn't possible, take the fallback. Keep run files (screenshots, deal history) in `.web-design/` in the project, and suggest adding it to `.gitignore`.
 
 ## The full run
 
@@ -115,7 +115,7 @@ Read [floor.md](references/floor.md). Build the nav and the first screen only, w
 
 Then check it:
 
-1. `node <skill-dir>/scripts/lint.mjs <file>` and fix every `floor` and `slop` finding. Findings marked `check` need your judgment. If the user explicitly asked for a banned item, pass `--allow <id>` (e.g. `--allow slop/violet`) and note it.
+1. `node <skill-dir>/scripts/lint.js <file>` and fix every `floor` and `slop` finding. Findings marked `check` need your judgment. If the user explicitly asked for a banned item, pass `--allow <id>` (e.g. `--allow slop/violet`) and note it.
 2. `node <skill-dir>/scripts/shot.mjs <file-or-url> --hero --out .web-design/shots/hero` (first screen at 1440 and 390 px, plus the render audit). Fix every `floor` finding.
 3. Hand the screenshots to a sub-agent with the hero prompt from [review.md](references/review.md). The reviewer gets the screenshots, the brief block and the level, and nothing else: not your reasoning, not the code.
 
@@ -127,7 +127,7 @@ Build every section from the plan. Every interactive element gets all its states
 
 ### 10. Review the page once
 
-1. Run `lint.mjs` on every changed file.
+1. Run `lint.js` on every changed file.
 2. Run `node <skill-dir>/scripts/shot.mjs <file-or-url> --out .web-design/shots/page` (full-page and first-screen screenshots at 1440 and 390 px, plus the render audit). Add `--widths 1440,1024,768,390` if the layout changes a lot between breakpoints.
 3. Hand the screenshots and audit to a fresh sub-agent with the page prompt and rubric from [review.md](references/review.md) (including the Human Gut-Check).
 
@@ -155,7 +155,7 @@ Keep the notes under 15 lines. The page should speak for itself.
 
 | Tier | Meaning | Where |
 | --- | --- | --- |
-| Floor | Never broken. Checked by `lint.mjs` and `shot.mjs` before delivery | [floor.md](references/floor.md) |
+| Floor | Never broken. Checked by `lint.js` and `shot.mjs` before delivery | [floor.md](references/floor.md) |
 | Slop | Enforced bans on the AI look. Only the user's own words unlock one | [slop.md](references/slop.md) |
 | Finish | Polish. Reported, never blocking | [floor.md](references/floor.md), last section |
 
