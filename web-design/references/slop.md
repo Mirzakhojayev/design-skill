@@ -4,7 +4,7 @@ These are the marks of an AI-generated page: choices so common in model output t
 
 **How a ban is unlocked:** only by the user's explicit words in the prompt or a later message ("use Inter", "I want a purple gradient"). Your own judgment, the direction, or the level never unlocks one. When the user unlocks a ban, use it well and note it in the design notes.
 
-**Why a list isn't enough:** remove one default and the model drifts to the next most likely one. That's why the direction process ([directions.md](directions.md)) comes first. This list catches what slips through; it doesn't create a design.
+**Why a list isn't enough:** remove one default and the model drifts to the next most likely one. That's why the direction process ([directions.md](directions.md)) and visual vibe ([questions.md](questions.md)) come first. This list catches what slips through; it doesn't create a design.
 
 The ID after each item is what `lint.mjs` reports. Items without an ID are checked in the plan review (step 7) and by the reviewers.
 
@@ -15,6 +15,7 @@ The ID after each item is what `lint.mjs` reports. Items without an ID are check
 | Purple-to-blue or violet gradients, violet glows, lavender accents | The single most recognized AI-page color; it came from early AI product branding and every model learned it | A palette from the direction's world | `slop/violet` |
 | Cream ground (near `#F4F1EA`) + high-contrast serif + terracotta accent (near `#D97757`) | Became the "tasteful" model default once purple was banned | Only if the direction's world is genuinely that, and then with a distinct type voice | `slop/cream-terracotta` |
 | Near-black ground (`#0A0A0A`–`#111`) with a single acid-green, lime or vermilion accent | The "dev tool" default | A dark palette that carries a hue from the world, not a neutral void plus neon | `slop/near-black-acid` |
+| **Skill house-style rut:** cool stone-gray ground (`#D8D5CC`–`#E8ECE7`) + charcoal-slate band + rust/amber/cobalt accent + `1px` sharp hairline boxes + `IBM Plex Mono` corner spec codes | Became this skill's own accidental mono-aesthetic once purple and cream-terracotta were banned; makes a bakery, a luxury watch and a tech startup all look like an industrial blueprint | Match palette, surface and metadata density to the chosen **vibe** ([questions.md](questions.md)). Use industrial blueprint styling *only* when the subject and vibe explicitly call for technical/architectural craft | — |
 | Gradient text (`background-clip: text`) | Decoration standing in for hierarchy | Weight, size or a solid color | `slop/gradient-text` |
 | Gray text on colored backgrounds | Looks washed out and often fails contrast | Tint secondary text from the background hue | — |
 
@@ -22,7 +23,8 @@ The ID after each item is what `lint.mjs` reports. Items without an ID are check
 
 | Tell | Why it reads as AI | Instead | ID |
 | --- | --- | --- | --- |
-| Inter, Roboto, Arial, Helvetica, Open Sans or the system font stack as the display or only face | The defaults every model reaches for; Space Grotesk and Poppins became the "alternative" defaults | Faces chosen for the subject ([craft-type-color.md](craft-type-color.md)) | `slop/default-font` |
+| Inter, Roboto, Arial, Helvetica, Open Sans or the system font stack as the display or only face | The defaults every model reaches for | Faces chosen for the subject and vibe ([craft-type-color.md](craft-type-color.md)) | `slop/default-font` |
+| Defaulting to `Syne` / `Fraunces` + `IBM Plex Sans` + `IBM Plex Mono` on every site | Over-using the same "anti-AI" font trio creates a new uniform look | Pick from the full vibe-matched type range in [craft-type-color.md](craft-type-color.md); omit monospace entirely when the subject isn't technical or tabular | — |
 | One word in the headline set in italic, serif or a different color | The model's favourite way to fake emphasis | Let the whole headline carry the weight, or restructure it | `slop/headline-accent-word` |
 | A small tracked ALL-CAPS label (eyebrow) above every heading | Fills space and signals "template" | Delete it; the heading carries itself. One eyebrow in a whole page, with real information, at most | `slop/eyebrow` |
 | Middle-dot meta strings ("Design · Build · Ship") and arrows glued to link text ("Learn more →") | Filler rhythm | Real words; links styled as links | `slop/middot` |

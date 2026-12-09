@@ -4,16 +4,16 @@ One round, at the start of a full run, before any design work. Never on the ligh
 
 ## Why ask at all
 
-A full run is long and expensive. The one thing you can't infer from a short prompt is how far the user wants the design to go, and it's the costliest thing to guess wrong: a bold page for someone who wanted calm, or a safe page for someone who wanted to be impressed, wastes the whole run. A single short round removes that risk without turning the job into an interview.
+A full run is long and expensive. The two things you can't reliably infer from a short prompt are **how far** the user wants the design to go and **what visual feel** will satisfy them. Guessing wrong—giving a stark brutalist grid to someone who wanted warm luxury, or a quiet editorial page to someone who wanted kinetic futuristic energy—wastes the whole run. A single short round removes that risk without turning the job into an interview.
 
 ## Rules
 
 - **At most three questions**, in one card or one message. Each has a recommended default, marked as such.
-- **Skip what's already answered.** Check the prompt, attached files, `PRODUCT.md` and `DESIGN.md` first. "Make it wild" answers Q1. Attached photos answer Q2. A prompt that names its product and audience skips Q3.
-- **If nothing is left to ask, don't ask.** Say in one line which level and assumptions you're using, then start.
+- **Skip what's already answered.** Check the prompt, attached files, `PRODUCT.md` and `DESIGN.md` first. "Make it wild" answers Q1. "Sleek and futuristic" answers Q2. Attached photos answer Q3.
+- **If nothing is left to ask, don't ask.** Say in one line which level, vibe and assumptions you're using, then start.
 - **Use a structured question tool if you have one** (a multiple-choice card). Otherwise ask in one plain message with numbered options, and say that replying "go" accepts the defaults.
 - **"You decide", "go", or no answer** means the defaults apply. In a run with nobody to answer (scheduled, headless, batch), don't wait: use the defaults and say so in the design notes.
-- **Never ask about colors, fonts or layout.** Those are your job. Asking hands the design back to the user.
+- **Never ask about hex codes, font names or CSS layouts.** Ask for *feel* and *ambition*; translating that into type, color and structure is your job.
 - **Write the answers to `PRODUCT.md`** at delivery, so the next run doesn't ask again.
 
 ## Q1: How adventurous should the design be?
@@ -48,30 +48,42 @@ Each level changes concrete settings, so the answer changes the build, not just 
 
 The floor ([floor.md](floor.md)) is identical at every level: Experimental changes the look, never whether the page works.
 
-## Q2: What real material can the page use?
+## Q2: What visual vibe fits best?
 
-Ask only when the user attached nothing and the project has no assets.
+Ask this unless the prompt already states a clear aesthetic mood. This keeps the skill from forcing one house style (like austere brutalism) onto a user who wanted warmth, luxury, playfulness or futuristic polish.
+
+| Option | Description to show the user |
+| --- | --- |
+| Editorial & Warm | Magazine typography, natural light, generous space, human storytelling. |
+| Sleek & Minimal Luxury | Quiet confidence, restrained palette, crisp proportions, refined surfaces. |
+| Kinetic & Futuristic Tech | Luminous or high-craft dark surfaces, precision geometry, responsive motion. |
+| Playful & Tactile | Saturated color, expressive type, physical charm, lively micro-interactions. |
+| Bold Poster & Avant-Garde | Oversized graphic type, high-contrast color fields, architectural grids. |
+| Match the subject (recommended) | Let the subject and audience dictate the visual world. |
+
+Map loose wording in prompts: "classy", "elegant", "luxury", "Apple-like", "refined" → Sleek & Minimal Luxury. "Warm", "magazine", "organic", "cozy", "artisan" → Editorial & Warm. "Tech", "futuristic", "cyber", "high-tech", "interactive" → Kinetic & Futuristic Tech. "Fun", "colorful", "friendly", "playful", "vibrant" → Playful & Tactile. "Brutalist", "edgy", "poster", "gallery", "Swiss" → Bold Poster & Avant-Garde.
+
+Use the chosen vibe to filter your seven candidate worlds in step 4 ([directions.md](directions.md)) and your palette and typography choices in step 7 ([craft-type-color.md](craft-type-color.md)).
+
+## Q3: Real material (or ambiguous subject)
+
+Ask at most one final question so the card never exceeds three questions total:
+
+- **If the prompt names no product or has two genuinely different audiences**, ask to clarify the subject/audience using concrete options derived from the prompt (plus "Invent one for me (recommended)").
+- **Otherwise, if the user attached nothing and the project has no assets**, ask what real material the page can use:
 
 | Option | Description to show the user |
 | --- | --- |
 | I'll attach images | Logo, photos or product screenshots. The page will lead with them. |
 | I have real details | Real numbers, quotes, prices or names to include. Paste them in your reply. |
-| Make it all up (recommended) | I'll write realistic content and use free images where good ones exist, or build the visuals, and list everything to replace before launch. |
+| Make it all up (recommended) | I'll write realistic content and use generated or free images where good ones exist, and list everything to replace before launch. |
 
 If they choose to attach, wait for the files before step 4. That is the only time the run pauses after the question round.
-
-## Q3: Only when the prompt is truly ambiguous
-
-Ask about the subject or audience only when the prompt names no product, or the audience could reasonably be two very different groups. Write the options from the prompt, never generic ones.
-
-- **No product named** ("make me a landing page"): propose three concrete subjects that fit any hints in the prompt, plus "Invent one for me (recommended)". Distinctive design comes from a real subject's industry, materials and vernacular, so never design for "a product".
-- **Ambiguous audience** ("a site for my bakery" might be for walk-in customers or wholesale buyers): offer the two or three readings, with the likelier one recommended.
 
 ## Example card
 
 For the prompt "landing page for my pottery studio", with nothing attached:
 
 1. **How adventurous should the design be?** Classic · Distinctive (recommended) · Bold · Experimental
-2. **What real material can the page use?** I'll attach images · I have real details · Make it all up (recommended)
-
-Q3 is skipped: the product (a pottery studio) and the audience (people who buy or learn pottery) are clear enough to infer.
+2. **What visual vibe fits best?** Editorial & Warm · Sleek & Minimal Luxury · Kinetic & Futuristic Tech · Playful & Tactile · Bold Poster & Avant-Garde · Match the subject (recommended)
+3. **What real material can the page use?** I'll attach images · I have real details · Make it all up (recommended)

@@ -8,13 +8,23 @@ Type is most of a website's personality. Two pages with the same layout and diff
 
 ### Choosing faces
 
-- **Start from the direction's world.** A field guide suggests a precise humanist sans and a bookish serif; a transit system suggests a rational grotesque; a record sleeve suggests a condensed display face. Ask: what type would this world have printed?
+- **Start from the chosen vibe and direction's world.** Ask: what type would this world have printed or shipped?
 - **One display face with character, one text face that disappears.** The display face carries the voice; the text face must be comfortable at 16–18 px for long reading.
 - **Contrast between them, not similarity.** Pair across categories (serif display with sans text, condensed with wide, geometric with humanist). Two similar sans faces look like a mistake.
-- **A utility face is optional**: a monospace or tabular face for prices, specs, codes and dates, when the subject has data.
+- **A utility face (monospace) is optional—not automatic.** Use monospace only when the subject genuinely has codes, specs, timestamps or tabular prices. For editorial, luxury, hospitality or playful sites, skip monospace so the page doesn't read like a spec sheet.
 - **Free sources only** unless the user supplies fonts: Google Fonts, Fontshare, or fonts the project already licenses. Check a face has the weights you plan to use.
 
-Faces that are common enough in model output to avoid as a *first* reach, even though they're not banned: Playfair Display, DM Sans, Manrope, Plus Jakarta Sans, Outfit, Sora, Lora. Use one only if the direction specifically calls for it.
+### Pairing starting points by vibe
+
+Do not default to the same trio (`Syne` / `Fraunces` + `IBM Plex`) across unrelated brands. Draw across the full spectrum:
+
+| Vibe | Display face ideas | Text face ideas | Optional utility |
+| --- | --- | --- | --- |
+| Editorial & Warm | `Instrument Serif`, `Newsreader`, `Fraunces`, `Cormorant Garamond` | `Plus Jakarta Sans`, `Source Sans 3`, `Instrument Sans`, `Public Sans` | None (or `IBM Plex Mono` only for dates/editions) |
+| Sleek & Minimal Luxury | `Cormorant`, `Bodoni Moda`, `Italiana`, `Geist` (tight weight contrast) | `Satoshi` (Fontshare), `Switzer` (Fontshare), `Geist`, `Plus Jakarta Sans` | None |
+| Kinetic & Futuristic Tech | `Unbounded`, `Space Grotesk`, `Chakra Petch`, `Syne` | `Geist`, `General Sans` (Fontshare), `IBM Plex Sans`, `Outfit` | `JetBrains Mono` or `Space Mono` |
+| Playful & Tactile | `Bricolage Grotesque`, `Cabinet Grotesk` (Fontshare), `Young Serif`, `Fredoka` | `Nunito Sans`, `Plus Jakarta Sans`, `DM Sans` | None |
+| Bold Poster & Avant-Garde | `Big Shoulders Display`, `Anton`, `Syne`, `Archivo Black` | `Archivo`, `IBM Plex Sans`, `Work Sans` | `IBM Plex Mono` or `Space Mono` |
 
 ### Scale and weight
 
@@ -33,9 +43,9 @@ Faces that are common enough in model output to avoid as a *first* reach, even t
 
 ## Color
 
-### Build the palette from the world
+### Build the palette from the vibe and world
 
-Take the palette from the direction's world, not from a color wheel. A kiln log is ash white, iron oxide, cobalt and soot; a race program is newsprint, black and one racing color. Then assign roles:
+Take the palette from the direction's world, not from a color wheel—and never recycle the same cool-gray + dark-slate + rust palette across different vibes. Assign clear roles:
 
 | Role | Purpose | Typical share of the page |
 | --- | --- | --- |
@@ -48,34 +58,53 @@ Take the palette from the direction's world, not from a color wheel. A kiln log 
 
 ### Rules
 
-- **Name tokens after the world**: `--kiln-ash`, `--cobalt`, `--soot`. Names like `--gray-700` or `--primary-500` invite generic decisions; evocative names keep the direction in mind while building.
+- **Name tokens after the world**: `--linen`, `--espresso`, `--cobalt`. Names like `--gray-700` or `--primary-500` invite generic decisions; evocative names keep the direction in mind while building.
 - **Tint the neutrals.** Pure gray (`#888`, `#f5f5f5`) looks lifeless. Shift neutrals a few degrees toward the palette's hue.
 - **Accent means something.** Use it for the primary action and the signature, not for decoration. If everything is accented, nothing is.
 - **Secondary text on a colored ground** is tinted from that ground or the ink, never a neutral gray.
 - **Check contrast as you pick**, not at the end. Ink on ground ≥ 4.5:1; accent text on ground ≥ 4.5:1 or use the accent as a fill with ink on top.
-- **Dark grounds**: avoid the near-black-plus-neon cliché ([slop.md](slop.md)). Give dark pages a hue (deep green, oxblood, ink blue) and lift text slightly off pure white.
+- **Dark grounds**: avoid the near-black-plus-neon cliché ([slop.md](slop.md)). Give dark pages a real hue (deep navy, forest ink, warm obsidian, oxblood) and lift text slightly off pure white.
 - **Dark mode**: only if the project needs it or the direction calls for it. Then define both palettes in `:root` and `@media (prefers-color-scheme: dark)`, and test both.
 
-### Defining tokens
+### Defining tokens across different vibes
 
-Put the whole system in `:root` before building components:
+Put the whole system in `:root` before building components. These four contrasting examples illustrate how different vibes produce completely different surfaces—derive a fresh palette for every site:
 
 ```css
+/* 1. Editorial & Warm (sunlit linen + botanical ink + deep burgundy) */
 :root {
-  /* a transit-signage world */
-  --fog: #DCE3E4;          /* ground */
-  --asphalt: #1F2529;      /* ink */
-  --asphalt-70: #4B555C;   /* muted ink */
-  --platform: #C7D1D3;     /* surface */
-  --signal: #F2B705;       /* accent: used as a fill with asphalt text on top */
-  --font-display: "Archivo", sans-serif;
-  --font-text: "Atkinson Hyperlegible", sans-serif;
-  --step-0: clamp(1rem, 0.96rem + 0.2vw, 1.125rem);
-  --step-5: clamp(3rem, 2.2rem + 4vw, 5.5rem);
-  --space-s: 1rem;
-  --space-l: 3rem;
-  --radius-s: 4px;
+  --linen: #FAF6F0;        /* ground */
+  --parchment: #EFE7DB;    /* surface */
+  --espresso: #1E1916;     /* ink */
+  --walnut: #5B5148;       /* muted ink */
+  --claret: #7A2332;       /* accent */
+}
+
+/* 2. Sleek & Minimal Luxury (crisp alabaster + obsidian + champagne bronze) */
+:root {
+  --alabaster: #F7F7F5;    /* ground */
+  --silk: #ECECE7;         /* surface */
+  --obsidian: #111214;     /* ink */
+  --pewter: #53565C;       /* muted ink */
+  --bronze: #8A6A3F;       /* accent (large/fill) */
+}
+
+/* 3. Kinetic & Futuristic Tech (deep midnight navy + ice white + electric cerulean) */
+:root {
+  --abyss: #0B1320;        /* ground */
+  --hull: #131F33;         /* surface */
+  --ice: #EEF4FA;          /* ink */
+  --mist: #95A9C2;         /* muted ink */
+  --cerulean: #38BDF8;     /* accent (use dark ink on fills) */
+}
+
+/* 4. Playful & Tactile (buttercream + cobalt + tangerine + forest) */
+:root {
+  --butter: #FFF9EB;       /* ground */
+  --oat: #F6EAD2;          /* surface */
+  --ink-blue: #14223D;     /* ink */
+  --slate-blue: #465675;   /* muted ink */
+  --tangerine: #D94E1F;    /* accent */
+  --leaf: #1E6B45;         /* support */
 }
 ```
-
-This is an illustration of the shape, not a palette to reuse: every page derives its own.

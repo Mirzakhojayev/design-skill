@@ -18,8 +18,9 @@ so the question round doesn't ask again. Mark each line (stated) if the user sai
 ## Question round answers
 
 - **Level:** <Classic | Distinctive | Bold | Experimental> (<chosen by user | default>)
+- **Vibe:** <Editorial & Warm | Sleek & Minimal Luxury | Kinetic & Futuristic Tech | Playful & Tactile | Bold Poster & Avant-Garde | Matched to subject> (<chosen by user | default>)
 - **Material:** <user attached assets | user gave real details | generated>
-- **Other answers:** <Q3 answer, if asked>
+- **Other answers:** <Q3 subject/audience clarification, if asked>
 
 ## Real material supplied by the user
 

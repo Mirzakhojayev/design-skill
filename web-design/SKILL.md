@@ -3,7 +3,7 @@ name: web-design
 description: Designs and builds websites, landing pages and the UI sections that make them up (heroes, navs, pricing, forms, footers) so they look deliberately designed, not AI-generated. Use when asked to create, design, redesign, restyle or adjust a site, page or section, including small changes to a design it built, or when the user says a design looks generic, plain or AI-made. A new page gets one short round of questions, then a planned, reviewed build; a small edit gets a quick pass that keeps the existing design and checks quality. Not for dashboards, app screens, backend work or non-visual code.
 compatibility: Works in any agent that reads Agent Skills. Scripts need Node 18+; screenshots need Playwright with Chromium. Both are optional, with fallbacks.
 metadata:
-  version: "0.1.0"
+  version: "0.2.0"
 ---
 
 # Web Design
@@ -68,9 +68,9 @@ Read [brief.md](references/brief.md), then write the brief block it describes: s
 
 ### 3. Ask once
 
-Read [questions.md](references/questions.md) and run the question round: at most three questions, each with a recommended default, skipping anything the prompt already answers. Q1 is always the adventurousness level unless the prompt states it.
+Read [questions.md](references/questions.md) and run the question round: at most three questions, each with a recommended default, skipping anything the prompt already answers. Q1 is the adventurousness level and Q2 is the visual vibe/aesthetic direction, unless the prompt states them.
 
-Record the answers. They set the **level** that the rest of the run follows:
+Record the answers. They set the **level** and **vibe** that the rest of the run follows:
 
 | Level | Boldness budget | In one line |
 | --- | --- | --- |
@@ -79,11 +79,11 @@ Record the answers. They set the **level** that the rest of the run follows:
 | Bold | Two or three places | Concept-led and memorable |
 | Experimental | The concept runs through everything | Art-directed; conventions are optional |
 
-The full settings for each level are in [questions.md](references/questions.md). At every level the floor still holds: one focal point per screen, accessible, fast, responsive.
+The full settings for each level and vibe are in [questions.md](references/questions.md). At every level the floor still holds: one focal point per screen, accessible, fast, responsive.
 
 ### 4. Choose a direction
 
-Read [directions.md](references/directions.md). Name the category's default page and its predictable opposite (both are off-limits), derive seven candidate worlds from the audience's culture, develop three into full directions, let `deal.mjs` pick among them, then raise the pick with one discipline borrowed from the runner-up.
+Read [directions.md](references/directions.md). Name the category's default page and its predictable opposite (both are off-limits), derive seven candidate worlds from the audience's culture (filtered through the chosen vibe from step 3), develop three into full directions, let `deal.mjs` pick among them, then raise the pick with one discipline borrowed from the runner-up.
 
 Output, in `.web-design/notes.md`: the chosen world, the first-screen idea, the signature, the one motion moment, and what you borrowed.
 
@@ -140,7 +140,7 @@ Fix everything ranked `must` in one batch, plus as many `should` items as are qu
 
 ```markdown
 **Direction:** <world> — <one sentence on why it fits this audience>
-**Level:** <level> (<chosen by user | default>)
+**Level & Vibe:** <level> · <vibe> (<chosen by user | default>)
 **Signature:** <the one thing a visitor will remember>
 **Generated content to replace before launch:** <every fact you generated: quotes, numbers, names, prices, dates, contact details, stubs; or "none". The full list with locations is in PRODUCT.md>
 **Images:** <source of each image, license if any; generated images marked>
