@@ -1,90 +1,84 @@
-# web-design skill
+# web-design
 
-An Agent Skill that turns one prompt, plus one short round of questions, into a finished, distinctive website: designed, built, checked and reviewed before you see it.
+An Agent Skill that turns a single prompt and one short round of questions into a finished, distinctive website: designed, built, checked, and reviewed before you see it.
 
-**Version 0.1.0** · first version, for testing. See [CHANGELOG.md](CHANGELOG.md).
+**Version 0.7.0** · Introduced enterprise-grade aesthetic standards (Flagship Product Light & Stark Monochrome Dark), flat-first surface discipline, and strict bans on generic AI UI tropes.
 
-## What it does
+## How it Works
 
-Language models pick the most probable choice on every design axis, so AI-made sites all look alike: Inter, purple gradients, centered heroes, rows of identical cards, fade-ins everywhere. This skill replaces each probable choice with a decided one:
+Because language models pick the most probable choice on every design axis, AI-generated sites tend to look identical: Inter font, purple gradients, centered heroes, rows of identical cards, and fade-ins everywhere. This skill shifts away from template-heavy defaults toward art-directed, accessible, and distinct website designs by replacing probable choices with decided ones:
 
-1. **Asks once.** One card, up to three questions. The main one: how adventurous should the design be (Classic, Distinctive, Bold, Experimental)? Each level changes concrete settings.
-2. **Explores privately.** Seven candidate visual worlds from the audience's culture, three full directions, a weighted random pick so runs don't converge, then the pick is improved with one discipline from the runner-up.
-3. **Writes the copy first**, then plans the system (palette, type, wireframe) and reviews the plan before writing code.
-4. **Builds the hero first** and has it reviewed blind by a sub-agent that sees only screenshots.
-5. **Builds the page**, lints it, screenshots it, and runs one fresh-eyes review with a rubric.
-6. **Delivers** the page with short design notes, plus `DESIGN.md` and `PRODUCT.md` so later edits stay consistent.
+1. **Asks once.** Presents one card with up to three questions to establish the visual vibe. The main one determines how adventurous the design should be (Classic, Distinctive, Bold, Experimental), with each level altering concrete structural settings.
+2. **Explores privately.** Generates seven candidate visual worlds from the audience's culture and three full directions. It utilizes vibe-based craft reference benchmarks with an explicit anti-cloning rule and enforces non-standard page architectures. V0.7.0 prioritizes two high-end aesthetic vibes: **Flagship Product Light** (luminous canvases) and **Stark Monochrome Dark** (true neutral carbon dark modes).
+3. **Plans & Writes.** It writes the copy first, then plans the system (palette, typography, wireframe) and mandates bespoke SVG brand marks if none are provided. 
+4. **Builds the hero first.** This includes applying upgraded kinetic motion guidelines and enforcing real art-directed photography for physical subjects. It dictates a strict **flat-first surface discipline**, utilizing full-bleed tonal bands, monochrome buttons, and collapsed 1px zinc hairline grids instead of generic nested cards. It is then reviewed blind by a sub-agent that only sees screenshots.
+5. **Builds the page & reviews.** Lints the code, captures screenshots, and runs a fresh-eyes review against a strict rubric. A human gut-check review gate ensures clean, high-contrast visual design—explicitly permanently banning the dark-navy SaaS aesthetic rut, fake macOS window chrome, glowing neon status pills, and low-contrast text pairings.
+6. **Delivers the result.** Outputs the page alongside short design notes, plus `DESIGN.md` and `PRODUCT.md` files to ensure future edits stay consistent.
 
-Small edits ("change the button color", "add an FAQ section") take a light path: no questions, the existing system kept, quality checks run.
+*Note for small edits:* Requests like "change the button color" or "add an FAQ section" take a light path: no questions are asked, the existing system is kept, and quality checks are run immediately.
 
-**Scope:** websites, landing pages and website UI sections. Not dashboards, app screens or docs.
+**Scope:** Websites, landing pages, and website UI sections. *Not for dashboards, app screens, or documentation.*
 
-## Install
+## Installation
 
-The skill is the [`web-design/`](web-design) folder. It follows the open Agent Skills format, so it works with any agent that reads `SKILL.md` skills.
+The skill is contained in the [`web-design/`](web-design) folder and follows the open Agent Skills format, making it compatible with any agent that reads `SKILL.md` files.
 
-**Claude Code**: copy the folder into your skills directory:
+### Claude Code
+Copy the folder into your skills directory:
 
 ```bash
-cp -r web-design ~/.claude/skills/          # available in every project
-# or
-cp -r web-design .claude/skills/            # this project only
+# Available in every project
+cp -r web-design ~/.claude/skills/          
+
+# Available in this project only
+cp -r web-design .claude/skills/            
 ```
 
-**Other agents** (OpenAI Codex, Gemini CLI, Cursor, GitHub Copilot and others): copy `web-design/` into the agent's skills folder. Locations differ by agent and version, so check its docs.
+### Other Agents
+For OpenAI Codex, Gemini CLI, Cursor, GitHub Copilot, and others: copy the `web-design/` directory into your agent's respective skills folder. Check your specific agent's documentation for the exact path.
 
-**Scripts (optional, recommended):** the screenshot script needs Playwright once:
+### Scripts (Optional but Recommended)
+The screenshot script requires Playwright to be installed once. `lint.mjs` and `deal.mjs` require Node 18+. 
 
 ```bash
-cd ~/.claude/skills/web-design/scripts     # wherever you installed it
+cd ~/.claude/skills/web-design/scripts
 npm install
 npx playwright install chromium
 ```
+*If Node or Playwright are not installed, the skill will still run using fallbacks and will report them in the design notes.*
 
-`lint.mjs` and `deal.mjs` need only Node 18+. Without Node or Playwright the skill still runs, using fallbacks it reports in the design notes.
+## Usage
 
-## Use
+Simply ask your agent for a site or page:
 
-Just ask for a site or page:
+> *"Landing page for a pottery studio that runs beginner wheel classes in Edinburgh"*
 
-> Landing page for a pottery studio that runs beginner wheel classes in Edinburgh
+The skill triggers on requests to create, design, redesign, restyle, or adjust a site, page, or section—or when you mention that a design looks generic. In Claude Code, you can also invoke it directly by typing `/web-design`.
 
-The skill triggers on requests to create, design, redesign, restyle or adjust a site, page or section, and when you say a design looks generic. In Claude Code you can also call it by name: `/web-design`.
+**Note:** Run files (such as screenshots and deal history) are saved in a `.web-design/` folder in your project. You should add this directory to your `.gitignore`.
 
-Run files (screenshots, deal history) go in `.web-design/` in your project. Add it to `.gitignore`.
+## Repository Layout
 
-## Repo layout
-
-```
-web-design/                    the skill (install this folder)
-├── SKILL.md                   the contract, the 11-step run, the light path
-├── references/                read on demand, one level deep
-│   ├── brief.md               reading the prompt; page and business types
-│   ├── questions.md           the question round and the four level settings
-│   ├── directions.md          seven worlds, three directions, deal, raise
-│   ├── copy.md                headlines, actions, banned phrasing, generated proof
-│   ├── floor.md               measurable rules that hold at every level
-│   ├── slop.md                enforced bans on the AI look
-│   ├── craft-type-color.md    choosing faces, scale, palettes, tokens
-│   ├── craft-layout-motion.md grids, pacing, compositions, motion by frequency
-│   ├── imagery.md             free sources only, art direction, generation
-│   ├── review.md              prompts for the blind hero and page reviewers
-│   └── edits.md               the light path for small changes
-├── assets/                    DESIGN.md and PRODUCT.md templates
+```text
+web-design/                    # The skill (install this folder)
+├── SKILL.md                   # The contract, the 11-step run, and the light path
+├── references/                # Read on demand, one level deep
+│   ├── brief.md               # Reading the prompt; page and business types
+│   ├── questions.md           # The question round and the four level settings
+│   ├── directions.md          # Seven worlds, three directions, deal, raise
+│   ├── copy.md                # Headlines, actions, banned phrasing, generated proof
+│   ├── floor.md               # Measurable rules that hold at every design level
+│   ├── slop.md                # Enforced bans on the generic AI look
+│   ├── craft-type-color.md    # Choosing faces, scale, palettes, tokens
+│   ├── craft-layout-motion.md # Grids, pacing, compositions, motion by frequency
+│   ├── imagery.md             # Free sources only, art direction, generation
+│   ├── review.md              # Prompts for the blind hero and page reviewers
+│   └── edits.md               # The light path for small changes
+├── assets/                    # DESIGN.md and PRODUCT.md templates
 └── scripts/
-    ├── lint.mjs               static floor and slop checks
-    ├── shot.mjs               screenshots and render audit (Playwright)
-    └── deal.mjs               weighted direction pick with history
-tests/                         fixture pages and a script that checks the scripts
-TESTING.md                     how to test the skill in Claude Code, with test prompts
+    ├── lint.mjs               # Static floor and slop checks
+    ├── shot.mjs               # Screenshots and render audit (Playwright)
+    └── deal.mjs               # Weighted direction pick with history
+tests/                         # Fixture pages and a script that checks the scripts
+TESTING.md                     # How to test the skill in Claude Code, with test prompts
 ```
-
-## Development
-
-Run the script tests after changing `lint.mjs`, `shot.mjs` or `deal.mjs`:
-
-```bash
-bash tests/run.sh
-```
-
-Bump the version in `web-design/SKILL.md` (`metadata.version`), `web-design/scripts/package.json` and `CHANGELOG.md` together, and put the version in the commit message.
