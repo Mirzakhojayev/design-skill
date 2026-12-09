@@ -6,12 +6,14 @@ Two reviews, each done by someone who didn't build the page: the hero review (st
 
 The model that built a page shares the blind spots that produced it. Asked to critique its own work, it mostly approves it. A reviewer in a fresh context, seeing only what a visitor sees, catches what the builder can't. That's why the reviewer gets screenshots and the brief, and never the code or your reasoning.
 
+**Critically:** a page can pass every WCAG, lint, and no-slop checkbox and still feel like a sterile coding-agent wireframe. Both reviews below include a mandatory **Human Gut-Check**—any failure there is a `must` fix.
+
 ## How to run a review
 
 - **With sub-agents:** start a fresh sub-agent, give it the prompt below with the placeholders filled, and attach or point it to the screenshot files. Don't add anything else.
 - **Without sub-agents:** do the review yourself in a separate step. Look only at the screenshots and the inputs listed in the prompt, answer its questions literally, and write the result before reading any code again. Note "self-review" in the design notes.
 
-Fill the placeholders from your brief block and the question round. `<level>` is Classic, Distinctive, Bold or Experimental.
+Fill the placeholders from your brief block and the question round. `<level>` is Classic, Distinctive, Bold or Experimental; `<vibe>` is the chosen visual vibe.
 
 ---
 
@@ -27,19 +29,17 @@ Inputs (and nothing else):
 - What the site is: <subject, one line>
 - Who it's for: <audience and scene, one line>
 - What a visitor should do: <the one action>
-- Design level: <level> (Classic = familiar and polished; Distinctive = clearly this brand, one signature; Bold = concept-led; Experimental = art-directed, conventions optional)
+- Design level & vibe: <level> · <vibe>
 
 First line of your answer: `ship` or `fix`.
 Then at most five findings, one line each, worst first.
 
 Ask yourself:
-1. In five seconds, can you tell what this is, who it's for and what to do? Is the action visible at both widths?
-2. Does the headline say something only this business could say? Swap in a competitor's name: does it still work?
-3. Does anything look like a template or like AI output: a centered stack with a pill label above the headline, a gradient blob, purple or violet, identical cards, an empty or gray box, a tiny ALL-CAPS label above the heading, one headline word in a different style, stock-photo clichés?
-4. Is there one clear focal point, and is the strongest visual thing on this screen? Is the image (if any) large enough to matter?
-5. Does the type feel chosen for this subject, or default?
-6. Does the boldness match the level? Too timid for Bold or Experimental, or too loud for Classic, is a finding.
-7. At 390 wide: is anything cut off, cramped, overlapping or too small to tap?
+1. Human Gut-Check: Does this first screen look like a real $50k design studio built it, or like an AI coding-agent demo? Would a real visitor pause and want to explore?
+2. Fake visuals: Are there any crude hand-coded geometric SVGs standing in for real photography or physical objects?
+3. In five seconds, can you tell what this is, who it's for and what to do? Is the action visible at both widths?
+4. Does anything look like a template or AI house-style rut (purple-neon, cream-terracotta, cool stone-gray + IBM Plex Mono blueprint boxes when the vibe isn't industrial, tiny ALL-CAPS eyebrows, gradient blobs, identical cards)?
+5. Is there one clear focal point, does the type/color/architecture match the chosen level & vibe, and is 390px mobile clean with nothing cut off or cramped?
 
 Do not suggest code. Do not ask questions. Describe what you see and what is wrong.
 ```
@@ -61,22 +61,27 @@ Inputs (and nothing else):
 - What the site is: <subject, one line>
 - Who it's for: <audience and scene, one line>
 - What a visitor should do: <the one action>
-- Design level: <level> (Classic = familiar and polished; Distinctive = clearly this brand, one signature; Bold = concept-led; Experimental = art-directed, conventions optional)
+- Design level & vibe: <level> · <vibe>
 
-Score each area 1–5 (5 = a top studio would ship it), with one line of reason:
-1. First impression: would a visitor remember this site tomorrow?
+First, answer the mandatory Human Gut-Check bluntly (one line each):
+- Studio vs. AI demo: Does this feel like a real studio-shipped site or a coding-agent prototype?
+- Visual authenticity: Are physical objects/spaces shown with real art-directed imagery rather than crude hand-drawn SVGs?
+- Emotional satisfaction: Would a real human visitor genuinely enjoy exploring this page, or does it feel like a sterile, technically-correct wireframe?
+
+Then score each area 1–5 (5 = a top studio would ship it), with one line of reason:
+1. First impression & delight: would a visitor remember and enjoy this site tomorrow?
 2. Clarity: what it is, who it's for and what to do, within five seconds
 3. Hierarchy: one focal point per screen; the eye knows where to go
-4. Typography: chosen for the subject, clear scale, comfortable reading
-5. Color: coherent, purposeful accent, nothing washed out
-6. Layout and pacing: sections vary; spacing is consistent; nothing feels templated
-7. Imagery: specific to this business, consistent treatment, no placeholders or broken images
+4. Typography: chosen for the subject and vibe, clear scale, comfortable reading
+5. Color & depth: coherent palette, purposeful accent, intentional surface depth
+6. Layout & architecture: breaks the default 7-band skeleton where appropriate; sections vary
+7. Imagery: specific art-directed photography or rich interactive visuals; no fake SVGs or placeholders
 8. Copy: specific, in the subject's language, no buzzwords or filler
 9. Mobile: a real composition at 390, not a squashed desktop
-10. Fit to level: boldness matches the level
+10. Fit to level, vibe & motion: boldness, mood and kinetic energy match what was asked for
 
 Then list fixes, worst first, each tagged:
-- `must`: broken, unreadable, inaccessible, a slop-list item (purple, eyebrow labels, identical cards, blobs, emoji icons, default fonts, fade-in on every section), or anything scored 1–2
+- `must`: broken, unreadable, inaccessible, fails the Human Gut-Check (feels like an AI demo, sterile wireframe, or uses crude SVGs for physical things), a slop-list item, or anything scored 1–2
 - `should`: clearly improves the page
 - `could`: polish
 

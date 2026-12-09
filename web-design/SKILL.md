@@ -3,7 +3,7 @@ name: web-design
 description: Designs and builds websites, landing pages and the UI sections that make them up (heroes, navs, pricing, forms, footers) so they look deliberately designed, not AI-generated. Use when asked to create, design, redesign, restyle or adjust a site, page or section, including small changes to a design it built, or when the user says a design looks generic, plain or AI-made. A new page gets one short round of questions, then a planned, reviewed build; a small edit gets a quick pass that keeps the existing design and checks quality. Not for dashboards, app screens, backend work or non-visual code.
 compatibility: Works in any agent that reads Agent Skills. Scripts need Node 18+; screenshots need Playwright with Chromium. Both are optional, with fallbacks.
 metadata:
-  version: "0.3.0"
+  version: "0.4.0"
 ---
 
 # Web Design
@@ -104,7 +104,7 @@ Read [craft-type-color.md](references/craft-type-color.md) and [craft-layout-mot
 - 4–6 colors, each with a name from the direction's world (`--harbor`, `--chalk`, not `--gray-700`), a hex value and a role
 - Typefaces with roles (display, text, utility), sizes and the scale ratio
 - An ASCII wireframe of every section at desktop width following the chosen **page architecture** (not the default 7-band skeleton), with each image slot filled from the step 6 list
-- The signature and the motion moment
+- The signature and the motion plan
 - Three principles in plain words for this page
 
 Then review the plan against the brief and [slop.md](references/slop.md). For each part ask: would a neighbouring prompt get this too? Revise anything that would, and note what changed. A plan is far cheaper to fix than a page.
@@ -129,7 +129,7 @@ Build every section from the plan. Every interactive element gets all its states
 
 1. Run `lint.mjs` on every changed file.
 2. Run `node <skill-dir>/scripts/shot.mjs <file-or-url> --out .web-design/shots/page` (full-page and first-screen screenshots at 1440 and 390 px, plus the render audit). Add `--widths 1440,1024,768,390` if the layout changes a lot between breakpoints.
-3. Hand the screenshots and audit to a fresh sub-agent with the page prompt and rubric from [review.md](references/review.md).
+3. Hand the screenshots and audit to a fresh sub-agent with the page prompt and rubric from [review.md](references/review.md) (including the Human Gut-Check).
 
 Fix everything ranked `must` in one batch, plus as many `should` items as are quick. Re-run lint and shots to confirm the fixes, but don't start a second review round.
 

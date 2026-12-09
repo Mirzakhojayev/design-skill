@@ -46,18 +46,18 @@ The ID after each item is what `lint.mjs` reports. Items without an ID are check
 | Tell | Why it reads as AI | Instead | ID |
 | --- | --- | --- | --- |
 | **Crude hand-coded geometric SVGs standing in for real photography** of physical products, food, rooms, architecture, or sculptures | Instant "AI HTML demo" tell; flat vector shapes cannot replace material light and texture | Generate art-directed imagery or fetch verified photos ([imagery.md](imagery.md)); reserve SVG for logos, icons, and diagrams | — |
-| The same soft gray shadow (`0 4px 6px rgba(0,0,0,.1)` and friends) on everything | Default Tailwind look | One depth strategy for the page: borders, tints, or a few deliberate shadows | `slop/same-shadow` |
+| The same default gray drop shadow (`0 4px 6px rgba(0,0,0,.1)` and friends) slapped on every box | Default Tailwind look | Intentional depth strategy for the vibe: tonal layering, subtle directional light, crisp borders, or soft atmospheric shadows only on true elevated/floating elements | `slop/same-shadow` |
 | One border-radius on everything, regardless of size | No system | Radius scaled to element size, or a deliberate sharp system | — |
-| Glassmorphism (blur + translucency) as decoration | Trend residue | Only where something actually sits over imagery | `slop/glass` |
+| Glassmorphism (blur + translucency) as decoration | Trend residue | Only where something actually sits over rich photography or motion | `slop/glass` |
 | A colored bar down one side of a rounded card | Generated "callout" look | Full border, tint or a leading label | `slop/side-stripe` |
-| Blurry gradient blobs or orbs in the background | Filler for an empty hero | A real image or a real composition | `slop/blob` |
+| Blurry gradient blobs or orbs in the background | Filler for an empty hero | A real photograph, interactive canvas, or deliberate composition | `slop/blob` |
 
 ## Motion
 
 | Tell | Why it reads as AI | Instead | ID |
 | --- | --- | --- | --- |
-| Fade-and-slide-up on every section as it scrolls in | Motion as wallpaper | One orchestrated moment ([craft-layout-motion.md](craft-layout-motion.md)) | `slop/scroll-fade-all` |
-| Hover lift or glow on every card | Noise; hover should mean "clickable" | Hover states only on interactive elements | — |
+| Identical generic fade-and-slide-up wallpaper on every single paragraph and card | Repetitive template motion | Purposeful, varied choreography calibrated to the level and user's motion preference ([craft-layout-motion.md](craft-layout-motion.md)) | `slop/scroll-fade-all` |
+| Hover lift or glow on non-clickable elements | Noise; hover should mean "interactive" | Tactile hover physics only on interactive elements | — |
 | Elements animating in from `scale(0)` | Nothing in the real world appears from nothing | Start at `scale(0.95)` with opacity | `slop/scale-zero` |
 
 ## Content

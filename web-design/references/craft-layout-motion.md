@@ -56,43 +56,43 @@ Pick the one the architecture and material call for; don't default to a centered
 
 Design mobile as its own composition, not a squashed desktop. Reorder for the small screen: the image may come after the headline, a sticky split stacks cleanly, a table becomes a list. Check widths 390, 768, 1024, 1440 while building.
 
-## Motion
+## Motion & Surface Depth
+
+Restraint does not mean lifelessness. A site that feels flat, rigid, and motionless reads like a wireframe, not a studio build. Match kinetic energy and surface depth to the chosen **level**, **vibe**, and any explicit user request for motion:
+
+| Level / Request | Motion & depth budget |
+| --- | --- |
+| **Classic** | Crisp hover, focus, and press states (`120–200 ms`); calm surface hierarchy |
+| **Distinctive** | Choreographed hero entrance + smooth tab/drawer/modal state transitions + tactile hover physics on interactive items |
+| **Bold** (or user asks for motion) | Multi-section scroll choreography (`IntersectionObserver` or CSS `animation-timeline: view()`), smooth interactive view/mode switches, subtle parallax or sticky-stage transitions, and layered surface lighting/elevation where it fits the vibe |
+| **Experimental** | Motion as a core material: scroll-driven scenes, cursor-reactive typography or canvases, horizontal gallery rails, and fluid state morphs—paired with a clear visual focal point |
 
 ### Frequency decides
 
-How often someone sees an animation decides whether it should exist:
-
 | How often | What to do |
 | --- | --- |
-| Constantly (menus, tabs, every hover in a list) | Instant or nearly: 0–120 ms, or no animation |
-| Often (buttons, form feedback) | Short and responsive: 120–200 ms |
-| Occasionally (modals, drawers, a section reveal) | Standard: 200–400 ms |
-| Once (the first load, the signature moment) | This is where delight goes: 400–1200 ms, orchestrated |
+| Constantly (menus, tabs, every hover in a list) | Snappy: 80–160 ms |
+| Often (buttons, toggles, form feedback) | Responsive with tactile feel: 140–220 ms |
+| Occasionally (modals, drawers, showcase reveals) | Smooth & deliberate: 260–450 ms |
+| Once (first load, signature stage) | Choreographed delight: 500–1100 ms with staggered delays (`60–120 ms`) |
 
-Never animate what the user triggered from the keyboard repeatedly. Never make someone wait for an animation to finish before they can act.
-
-### The orchestrated moment
-
-At Distinctive, the page has one: usually the first load of the hero, or the signature section as it enters. Choreograph it: elements arrive in a deliberate order with staggered delays (60–120 ms apart), one easing curve, one direction of travel. One well-made moment reads as craft; motion on everything reads as a template. Bold and Experimental may add more moments (see the level settings in [questions.md](questions.md)), each still deliberate.
+Never make someone wait for an animation to finish before they can click or read. Never hide content permanently at `opacity: 0` if JS or scroll observers fail.
 
 ### Technique
 
-- Easing: ease-out for things entering (`cubic-bezier(0.16, 1, 0.3, 1)` is a good strong ease-out), ease-in-out for things moving on screen. Avoid linear except for continuous loops, and avoid ease-in for entrances (it feels sluggish).
-- Animate `transform`, `opacity`, `filter` and `clip-path`. Don't animate layout properties.
-- Enter from `scale(0.95)` and `opacity: 0`, not from `scale(0)`.
+- Easing: strong ease-out for entrances (`cubic-bezier(0.16, 1, 0.3, 1)`), gentle spring (`cubic-bezier(0.34, 1.56, 0.64, 1)`) only for playful/tactile micro-interactions, ease-in-out for continuous position shifts.
+- Animate `transform`, `opacity`, `filter`, and `clip-path`. Never animate layout properties (`width`, `height`, `top`, `left`).
+- Enter from `scale(0.95)` and `opacity: 0`, not `scale(0)`.
 - Popovers and menus scale from where they were triggered (`transform-origin` at the trigger).
-- Buttons respond to press: `:active { transform: scale(0.97); }`.
-- Prefer CSS transitions for interactive states (they can be interrupted); keyframes for one-off sequences.
-- Scroll-linked effects: use CSS scroll-driven animations (`animation-timeline: view()`) where supported, with the content fully visible when unsupported.
+- Buttons respond to press (`:active { transform: scale(0.97); }`).
+- **Deliberate depth:** Instead of flat `1px` boxes everywhere or identical Tailwind shadows, use layered tonal surfaces, subtle directional lighting/highlights, or soft large-radius ambient shadows on key floating elements when the vibe calls for warmth, luxury, or tactility.
 
 ### Reduced motion
 
-Wrap every non-essential animation:
+Wrap every non-essential animation cleanly and ensure interactive canvases/demos still update on click when loops are paused:
 
 ```css
 @media (prefers-reduced-motion: no-preference) {
   .hero-title { animation: rise 700ms cubic-bezier(0.16, 1, 0.3, 1) both; }
 }
 ```
-
-Content must be fully visible and usable with motion off. Never hide content at `opacity: 0` waiting for an animation that may not run.
