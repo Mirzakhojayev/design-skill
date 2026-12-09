@@ -6,6 +6,19 @@ The step that does the most against the AI look. A direction is a visual world p
 
 Ask a model for a landing page and it produces the average of all landing pages it has seen. Ban one cliché and it moves to the next most likely one. The only reliable escape is to start from somewhere specific (this audience's world, filtered through the user's chosen vibe) and to compare several options before committing, so the first idea doesn't win by default.
 
+## Craft benchmarks by vibe (study craft, never clone)
+
+Use these real-world references strictly as **taste and craft anchors**—borrow their *discipline* (pacing, lighting, typographic tension, proportion, tactile motion), **never** copy their layouts, code, copy, photography, or brand marks 1-for-1:
+
+| Vibe | Real-world craft benchmarks | What to study (not copy) |
+| --- | --- | --- |
+| **Editorial & Warm** | Aesop, Kinfolk, Cereal Magazine, Flamingo Estate | Photography-first rhythm, generous breathing room, quiet editorial serif + sans pairing, warm natural light |
+| **Sleek & Minimal Luxury** | Bottega Veneta, Rimowa, Apple, Dieter Rams / Braun | Extreme restraint, crisp architectural proportions, material lighting, zero visual clutter |
+| **Maximalist / Opulent Luxury** | Gucci editorial campaigns, Buly 1803, Caffè Marchesi, La Mamounia | Rich jewel/velvet palettes, chiaroscuro photography, ornate framing, dramatic high-contrast serif typography |
+| **Kinetic & Futuristic Tech** | Teenage Engineering, Linear, Stripe, Nothing | Tactile hardware-inspired micro-interactions, precision grids, responsive live product demos, purposeful motion |
+| **Playful & Tactile** | Oatly, Figma Config, Poolsuite, Vacation Inc. | Fearless saturated color, expressive display typography, physical charm, joyful interactive details |
+| **Bold Poster & Avant-Garde** | Studio Dumbar, Swiss International Style, Awwwards SOTD editorial studios | Extreme scale contrast, unconventional navigation, horizontal rails, layered collage and type-as-image |
+
 ## 1. Name the rut
 
 Write down two things before generating anything:
