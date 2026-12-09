@@ -33,6 +33,7 @@ The ID after each item is what `lint.mjs` reports. Items without an ID are check
 
 | Tell | Why it reads as AI | Instead | ID |
 | --- | --- | --- | --- |
+| **Default 7-band skeleton** (sticky 72px nav + 50/50 split hero + uniform card grid + dark inverted 4-step band + 2-col form + 4-col footer) at `Distinctive` or above | Feels like an AI assembly line even with custom colors and fonts | Pick one of the distinct page architectures in [craft-layout-motion.md](craft-layout-motion.md) | — |
 | Rows of identical rounded cards (icon + heading + text) as the page structure | The universal "features" block | Vary structure: a list, a table, a sequence, a diagram, one large item and several small | — |
 | Cards inside cards | Nesting with no meaning | One container level | `slop/nested-cards` |
 | Hero-metric block: huge number, small label, three stats, gradient accent | Fake dashboard energy | Numbers in sentences, or one real figure set large because it's the offer | — |
@@ -40,10 +41,11 @@ The ID after each item is what `lint.mjs` reports. Items without an ID are check
 | Everything centered, every section the same width and rhythm | No hierarchy, no pacing | Vary alignment, width and density between sections | — |
 | Logo strip of invented "trusted by" companies | Fake proof is obvious | Real customer logos, or no strip | — |
 
-## Surface
+## Surface & Imagery
 
 | Tell | Why it reads as AI | Instead | ID |
 | --- | --- | --- | --- |
+| **Crude hand-coded geometric SVGs standing in for real photography** of physical products, food, rooms, architecture, or sculptures | Instant "AI HTML demo" tell; flat vector shapes cannot replace material light and texture | Generate art-directed imagery or fetch verified photos ([imagery.md](imagery.md)); reserve SVG for logos, icons, and diagrams | — |
 | The same soft gray shadow (`0 4px 6px rgba(0,0,0,.1)` and friends) on everything | Default Tailwind look | One depth strategy for the page: borders, tints, or a few deliberate shadows | `slop/same-shadow` |
 | One border-radius on everything, regardless of size | No system | Radius scaled to element size, or a deliberate sharp system | — |
 | Glassmorphism (blur + translucency) as decoration | Trend residue | Only where something actually sits over imagery | `slop/glass` |

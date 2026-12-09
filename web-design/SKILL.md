@@ -3,7 +3,7 @@ name: web-design
 description: Designs and builds websites, landing pages and the UI sections that make them up (heroes, navs, pricing, forms, footers) so they look deliberately designed, not AI-generated. Use when asked to create, design, redesign, restyle or adjust a site, page or section, including small changes to a design it built, or when the user says a design looks generic, plain or AI-made. A new page gets one short round of questions, then a planned, reviewed build; a small edit gets a quick pass that keeps the existing design and checks quality. Not for dashboards, app screens, backend work or non-visual code.
 compatibility: Works in any agent that reads Agent Skills. Scripts need Node 18+; screenshots need Playwright with Chromium. Both are optional, with fallbacks.
 metadata:
-  version: "0.2.0"
+  version: "0.3.0"
 ---
 
 # Web Design
@@ -83,9 +83,9 @@ The full settings for each level and vibe are in [questions.md](references/quest
 
 ### 4. Choose a direction
 
-Read [directions.md](references/directions.md). Name the category's default page and its predictable opposite (both are off-limits), derive seven candidate worlds from the audience's culture (filtered through the chosen vibe from step 3), develop three into full directions, let `deal.mjs` pick among them, then raise the pick with one discipline borrowed from the runner-up.
+Read [directions.md](references/directions.md). Name the category's default page and its predictable opposite (both are off-limits), derive seven candidate worlds from the audience's culture (filtered through the chosen vibe from step 3), develop three into full directions—each committing to a specific **page architecture** from [craft-layout-motion.md](references/craft-layout-motion.md)—let `deal.mjs` pick among them, then raise the pick with one discipline borrowed from the runner-up.
 
-Output, in `.web-design/notes.md`: the chosen world, the first-screen idea, the signature, the one motion moment, and what you borrowed.
+Output, in `.web-design/notes.md`: the chosen world, the page architecture, the first-screen idea, the signature, the one motion moment, and what you borrowed.
 
 ### 5. Write the copy
 
@@ -93,7 +93,7 @@ Read [copy.md](references/copy.md). Write every word on the page before any layo
 
 ### 6. Source the images
 
-Read [imagery.md](references/imagery.md) and get the images before planning the layout: the user's assets, then generated images or free photos, then built visuals. Imagery carries most of a page's first impression, so give this step real effort.
+Read [imagery.md](references/imagery.md) and get the images before planning the layout: the user's assets, then art-directed generated images or verified free photos, then built visuals (only for software UI, diagrams, or type-led concepts). **Never use crude hand-coded SVGs to stand in for physical products, rooms, food, or architecture.**
 
 This comes before the plan on purpose. A layout drawn around a photo you then can't find has to be redesigned mid-build. Look at every candidate image before you accept it, and record in `.web-design/notes.md` what you actually have: each image with its file, subject and source, or "no photos: built visuals" and what you'll build instead. The plan in step 7 is designed around that list, never around images you hope to find.
 
@@ -103,7 +103,7 @@ Read [craft-type-color.md](references/craft-type-color.md) and [craft-layout-mot
 
 - 4–6 colors, each with a name from the direction's world (`--harbor`, `--chalk`, not `--gray-700`), a hex value and a role
 - Typefaces with roles (display, text, utility), sizes and the scale ratio
-- An ASCII wireframe of every section at desktop width, with each image slot filled from the step 6 list
+- An ASCII wireframe of every section at desktop width following the chosen **page architecture** (not the default 7-band skeleton), with each image slot filled from the step 6 list
 - The signature and the motion moment
 - Three principles in plain words for this page
 
@@ -141,6 +141,7 @@ Fix everything ranked `must` in one batch, plus as many `should` items as are qu
 ```markdown
 **Direction:** <world> — <one sentence on why it fits this audience>
 **Level & Vibe:** <level> · <vibe> (<chosen by user | default>)
+**Architecture:** <chosen page architecture>
 **Signature:** <the one thing a visitor will remember>
 **Generated content to replace before launch:** <every fact you generated: quotes, numbers, names, prices, dates, contact details, stubs; or "none". The full list with locations is in PRODUCT.md>
 **Images:** <source of each image, license if any; generated images marked>

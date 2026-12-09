@@ -1,23 +1,23 @@
 # Choosing a direction
 
-The step that does the most against the AI look. A direction is a visual world plus a concrete first-screen idea. You explore privately, commit to one, and never show the user the losers.
+The step that does the most against the AI look. A direction is a visual world plus a concrete page architecture and first-screen idea. You explore privately, commit to one, and never show the user the losers.
 
 ## Why this exists
 
-Ask a model for a landing page and it produces the average of all landing pages it has seen. Ban one cliché and it moves to the next most likely one. The only reliable escape is to start from somewhere specific (this audience's world) and to compare several options before committing, so the first idea doesn't win by default.
+Ask a model for a landing page and it produces the average of all landing pages it has seen. Ban one cliché and it moves to the next most likely one. The only reliable escape is to start from somewhere specific (this audience's world, filtered through the user's chosen vibe) and to compare several options before committing, so the first idea doesn't win by default.
 
 ## 1. Name the rut
 
 Write down two things before generating anything:
 
 - **The category default**: the page every competitor ships. For a SaaS tool: dark hero, gradient glow, product screenshot in a tilted frame, logo strip, three feature cards. For a restaurant: full-bleed food photo, script logo, centered "Reserve" button.
-- **Its predictable opposite**: what a model reaches for when told to avoid the default. For SaaS: warm cream editorial with a serif. For a restaurant: brutalist black-and-white type.
+- **Its predictable opposite**: what a model reaches for when told to avoid the default. For SaaS: warm cream editorial with a serif, or cool stone-gray architectural blueprint with `IBM Plex Mono` corner codes. For a restaurant: brutalist black-and-white type.
 
 Both are off-limits as directions. If the brief's own words describe a vivid picture (a product name, a metaphor), its most literal reading joins the rut too: you may use it for at most one candidate.
 
 ## 2. Seven worlds
 
-List seven concrete things from the audience's culture that they know by heart and that could carry this subject. Draw from:
+List seven concrete things from the audience's culture that they know by heart and that could carry this subject, filtered through the **vibe** chosen in step 3 ([questions.md](questions.md)). Draw from:
 
 - Objects and materials of the field (a kiln log, a ship's manifest, a seed packet)
 - Printed and graphic traditions the audience reads (transit maps, field guides, scientific journals, record sleeves, race programs, menus)
@@ -30,12 +30,13 @@ Check the spread: if more than three of the seven share one material family (all
 
 ## 3. Three directions
 
-Pick the three strongest worlds, from different families, and develop each into a full direction:
+Pick the three strongest worlds, from different families, and develop each into a full direction—committing each to a distinct **page architecture** from [craft-layout-motion.md](craft-layout-motion.md):
 
 ```markdown
 ### <Direction name>
 World:          <the world and why it fits>
-First screen:   <what a visitor sees at 1440×900: composition, the headline's treatment, the image>
+Architecture:   <Full-Bleed Cover | Sticky Split-Screen | Magazine/Bento Spread | Interactive Stage/Poster Index | Classic>
+First screen:   <what a visitor sees at 1440×900: composition, nav style, headline treatment, hero image/stage>
 Signature:      <the one thing they'll remember>
 Motion moment:  <the one orchestrated movement, or "none" at Classic>
 Type:           <display + text faces and how they behave>
@@ -43,7 +44,7 @@ Palette:        <4–6 named colors with hex values>
 Risk:           <what could go wrong with this direction>
 ```
 
-Respect the level from the question round. At Classic, a direction is a clear, confident version of a familiar layout with a distinct palette and type voice; at Experimental it can change how the page is navigated. See the level settings in [questions.md](questions.md).
+Respect the level and vibe from the question round. At Classic, a direction is a clear, confident version of a familiar layout with a distinct palette and type voice; at Bold and Experimental it should break the default 7-band page skeleton. See the level settings in [questions.md](questions.md).
 
 ## 4. Deal, then judge
 
@@ -65,7 +66,7 @@ Write it as a line: `Raised with: <discipline> from <runner-up>`.
 
 ## 6. Mirror test
 
-Last check before copy: would a neighbouring prompt in the same category get this exact direction? If yes, change one major decision (world, signature or first-screen composition) and say which.
+Last check before copy: would a neighbouring prompt in the same category get this exact direction? If yes, change one major decision (world, architecture, signature or first-screen composition) and say which.
 
 ## Output
 

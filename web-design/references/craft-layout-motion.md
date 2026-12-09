@@ -8,9 +8,21 @@ Read before drawing the wireframe in step 7, and before writing any animation.
 
 At every scroll position, one thing is clearly most important. A screen with three equally loud elements has none. This holds at Experimental too: an unconventional layout still has a hierarchy.
 
+### Break the 7-band skeleton (choose a page architecture)
+
+Do **not** default to the same standard landing-page stack (`sticky 72px nav → 50/50 split hero with box on right → uniform card grid → dark inverted 4-step band → 2-column form → 4-column footer`). At `Distinctive`, `Bold`, and `Experimental`, commit to one of these distinct page architectures in step 4 and carry it through the wireframe:
+
+| Architecture | Structure & feel | Best for |
+| --- | --- | --- |
+| **Full-Bleed Photographic / Cinematic Cover** | Edge-to-edge full-viewport imagery (`100svh`), floating minimal or transparent nav over calm image area, large-format editorial bands with generous whitespace | Luxury, hospitality, architecture, venues, physical products, `Editorial & Warm` |
+| **Sticky Split-Screen Narrative** | One side (`45–55%`) stays `position: sticky` showing the primary photo, product, or interactive stage while the opposite column scrolls through story, details, specs and booking | Hardware, flagship product launches, studios, case studies |
+| **Asymmetrical Magazine / Bento Spread** | Mixed aspect-ratio photo + type spreads with strong scale contrast (one massive hero feature beside tight captions, full-bleed photo breaks, offset editorial columns—no uniform card rows) | Fashion, culture, design studios, `Playful & Tactile`, `Editorial & Warm` |
+| **Interactive Full-Viewport Stage / Poster Index** | Oversized display type or live interactive canvas owns the viewport, paired with floating corner/rail navigation, horizontal-scroll gallery rail, or layered spatial overlays | Events, creative tech, music/audio, `Bold` and `Experimental` |
+| **Classic Structured Landing** | Proven top-to-bottom rhythm with clean 12-column grids and predictable navigation | Strictly for `Classic` level or when the brief explicitly asks for conventional SaaS structure |
+
 ### The grid
 
-- Pick a grid and keep to it: 12 columns for most pages, 6 or 8 for editorial, an asymmetric split (5/7, 4/8) for strong heroes.
+- Pick a grid that serves the chosen architecture: 12 columns for editorial/bento spreads, 6 or 8 for magazine layouts, asymmetric splits (5/7, 4/8) for split narratives, or full-bleed sections that break out of any container.
 - Set a content max-width (usually 1200–1440 px for layout, ~65ch for text). Full-bleed sections break out deliberately.
 - Alignment is a decision: a left-aligned page with one centered moment reads stronger than a page where everything is centered.
 
@@ -23,26 +35,26 @@ At every scroll position, one thing is clearly most important. A screen with thr
 
 ### First-screen compositions
 
-Pick the one the direction and material call for; don't default to a centered stack.
+Pick the one the architecture and material call for; don't default to a centered stack or a boxed 50/50 split.
 
 | Composition | When |
 | --- | --- |
-| Type-led: the headline is the visual, set very large | Strong copy, no strong image; Bold and Experimental |
-| Image-led: full-bleed photograph, text over a calm area | Places, products, food, anything visual |
-| Split: text on one side, image or product on the other | Most landing pages; easy to make distinctive with an asymmetric split |
+| Image-led: full-bleed photograph, text over a calm area | Places, products, food, luxury, anything visual |
+| Type-led: the headline is the visual, set very large | Strong copy, Bold and Experimental |
+| Split: text on one side, image or live stage on the other | Asymmetric split or sticky split-screen narrative |
 | Product in place: the real UI built live in the hero | Software, at any level |
 | Index: the first screen is a list or table of the content | Portfolios, editorial, catalogs |
 | Collage or layered: several images and type overlapping | Creative, events, Experimental |
 
 ### Navigation and footer
 
-- Nav: the business name, 3–6 links, and the primary action. Sticky only if the page is long; shrink it on scroll rather than hiding content behind it.
-- Mobile nav: a clear menu button with an accessible label; the primary action stays visible.
-- Footer: contact, address or location, hours if relevant, legal links, and a final restatement of the action. Footers are a design opportunity (oversized wordmark, a closing image), not an afterthought.
+- **Vary navigation to fit the architecture:** floating transparent bar over full-bleed hero, minimal corner anchors, pill nav, or side rail at `Bold`/`Experimental`—not automatically a solid 72px sticky bar.
+- Mobile nav: a clear menu button with an accessible label; the primary action stays visible or one tap away.
+- Footer: contact, address or location, hours if relevant, legal links, and a final restatement of the action. Footers are a design opportunity (oversized wordmark, a closing photograph), not an afterthought.
 
 ### Responsive
 
-Design mobile as its own composition, not a squashed desktop. Reorder for the small screen: the image may come after the headline, a table may become a list. Check widths 390, 768, 1024, 1440 while building.
+Design mobile as its own composition, not a squashed desktop. Reorder for the small screen: the image may come after the headline, a sticky split stacks cleanly, a table becomes a list. Check widths 390, 768, 1024, 1440 while building.
 
 ## Motion
 
