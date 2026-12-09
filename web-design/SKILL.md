@@ -3,7 +3,7 @@ name: web-design
 description: Designs and builds websites, landing pages and the UI sections that make them up (heroes, navs, pricing, forms, footers) so they look deliberately designed, not AI-generated. Use when asked to create, design, redesign, restyle or adjust a site, page or section, including small changes to a design it built, or when the user says a design looks generic, plain or AI-made. A new page gets one short round of questions, then a planned, reviewed build; a small edit gets a quick pass that keeps the existing design and checks quality. Not for dashboards, app screens, backend work or non-visual code.
 compatibility: Works in any agent that reads Agent Skills. Scripts need Node 18+; screenshots need Playwright with Chromium. Both are optional, with fallbacks.
 metadata:
-  version: "0.7.0"
+  version: "0.8.0"
 ---
 
 # Web Design
@@ -85,7 +85,7 @@ The full settings for each level and vibe are in [questions.md](https://www.goog
 
 Read [directions.md](https://www.google.com/search?q=references/directions.md). Name the category's default page and its predictable opposite (both are off-limits), anchor your taste with the vibe's **craft benchmarks** (borrowing principles, never cloning layouts or assets), derive seven candidate worlds from the audience's culture, develop three into full directions—each committing to a specific **page architecture** from [craft-layout-motion.md](https://www.google.com/search?q=references/craft-layout-motion.md)—let `deal.mjs` pick among them, then raise the pick with one discipline borrowed from the runner-up.
 
-Output, in `.web-design/notes.md`: the chosen world, the page architecture, the first-screen idea, the signature, the one motion moment, and what you borrowed.
+Output, in `.web-design/notes.md`: the chosen world, the page architecture, the first-screen idea, the signature, the hero interactive/kinetic detail, and what you borrowed.
 
 ### 5. Write the copy
 
@@ -104,7 +104,7 @@ Read [craft-type-color.md](https://www.google.com/search?q=references/craft-type
 - 4–6 colors, each with a name from the direction's world (`--harbor`, `--chalk`, not `--gray-700`), a hex value and a role
 - Typefaces with roles (display, text, utility), sizes and the scale ratio
 - An ASCII wireframe of every section at desktop width following the chosen **page architecture** (not the default 7-band skeleton), with each image slot filled from the step 6 list
-- The signature and the motion plan
+- The signature and the **Hero Living Moment** (one restrained interactive or kinetic detail in the hero, unless the user explicitly asked for no animation/motion)
 - Three principles in plain words for this page
 
 Then review the plan against the brief and [slop.md](https://www.google.com/search?q=references/slop.md). For each part ask: would a neighbouring prompt get this too? Revise anything that would, and note what changed. A plan is far cheaper to fix than a page.

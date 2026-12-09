@@ -65,36 +65,53 @@ Pick the one the architecture and material call for; don't default to a centered
 
 Design mobile as its own composition, not a squashed desktop. Reorder for the small screen: the image may come after the headline, a sticky split stacks cleanly, a table becomes a list. Check widths 390, 768, 1024, 1440 while building.
 
-## Motion & Surface Depth
+## Motion & Interactive Craft
 
-Restraint does not mean lifelessness. A site that feels flat, rigid, and motionless reads like a wireframe, not a studio build. Match kinetic energy and surface depth to the chosen **level**, **vibe**, and any explicit user request for motion:
+Restraint does not mean lifelessness. A page that snaps abruptly with zero motion feels like a wireframe, not a studio build. Motion auto-maps from Q1 (defaulting to **Refined** at `Distinctive`, never bare-minimum) and can be overridden anytime by the user's prompt ([questions.md](questions.md)).
 
-| Level / Request | Motion & depth budget |
-| --- | --- |
-| **Classic** | Crisp hover, focus, and press states (`120–200 ms`); calm surface hierarchy |
-| **Distinctive** | Choreographed hero entrance + smooth tab/drawer/modal state transitions + tactile hover physics on interactive items |
-| **Bold** (or user asks for motion) | Multi-section scroll choreography (`IntersectionObserver` or CSS `animation-timeline: view()`), smooth interactive view/mode switches, subtle parallax or sticky-stage transitions, and layered surface lighting/elevation where it fits the vibe |
-| **Experimental** | Motion as a core material: scroll-driven scenes, cursor-reactive typography or canvases, horizontal gallery rails, and fluid state morphs—paired with a clear visual focal point |
+### Motion Tiers
+
+| Tier | Default For | What Ships |
+| --- | --- | --- |
+| **Static** | Explicit *"no animation / static"* override only | Zero decorative animation, no Hero Living Moment, instant state switches (only accessible hover/focus states). |
+| **Subtle** | `Classic` (or *"minimal motion"*) | Calm staggered hero entrance + crisp hover/press/focus (`scale(0.98)`) + gliding active tab/pill indicators + icon morphs. No scroll parallax or cursor canvases. |
+| **Refined** *(default)* | `Distinctive` | **Noticeably alive and tactile out of the box:** choreographed hero entrance + restrained **Hero Living Moment** + gliding tab/segmented-control indicators + continuous number & state transitions (`180–280 ms`) + calm scroll craft (subtle photo scale `1.04 → 1.0` inside `overflow: hidden` frames, sticky-section active sync) + smooth `⌘K`/modal/drawer entrances and tactile micro-feedback. |
+| **Kinetic** | `Bold` & `Experimental` (or *"kinetic / interactive"*) | Everything in **Refined** plus richer scroll-driven choreography (`IntersectionObserver` or CSS `animation-timeline: view()`), subtle parallax or sticky-stage morphs, interactive hero/canvas physics, and (at `Experimental`) motion as a primary spatial material. |
+
+### Hero Living Moment (default on in Refined & Kinetic)
+
+Unless the user explicitly asks for **no animation or motion** (`Static`) or `prefers-reduced-motion: reduce` is active, give every hero **one tasteful, restrained interactive or kinetic detail** so the first screen feels alive without turning gimmicky:
+
+- **Examples that feel flagship, not noisy:** a subtle pointer-responsive architectural vector/dot field behind the hero headline (Apple / Google Antigravity / Stripe precision), an interactive mode/time dial or product scrub, subtle damped perspective/magnetic response on the focal product frame, or a live tactile simulation tied directly to the subject.
+- **Keep it disciplined:** low contrast so text stays effortlessly readable, smooth 60fps canvas/transform physics, zero neon glow, zero jarring bounce.
+
+### Four Tactile Interaction Patterns (Default Craft Standard)
+
+Build these into `Refined` and `Kinetic` pages so every interaction feels physical rather than snapped:
+
+1. **Gliding Active Indicators:** On tabs, segmented controls, and nav filters, glide a single indicator underline or pill smoothly via `transform` (`180–240 ms` ease-out) instead of abruptly toggling borders on and off.
+2. **Continuous State & Number Transitions:** When a user drags a calculator slider, switches currency/units, or triggers a live action (signing a document, adding an item), smoothly interpolate updated numbers (`180–280 ms`) and crossfade view swaps cleanly.
+3. **Purposeful Scroll Craft (Never Repetitive Fade-Up Wallpaper):** Skip putting identical fade-up animations on every paragraph. Instead use calm, high-craft scroll details: subtle `scale(1.04 → 1.0)` settle on editorial photography inside `overflow: hidden` frames, sticky split-screen chapter syncing, or a quiet hairline reading/scroll indicator.
+4. **Honest Micro-Feedback & Anti-Gimmick Guardrails:** Give real actions crisp physical receipts—button press compression (`:active { transform: scale(0.98); }`), icon morphs (copy → checkmark, menu → close), smooth modal/drawer scale-from-`0.97` reveals—while **banning** perpetual peripheral loops (bouncing scroll arrows, pulsing status pills, infinite floating cards) and slow intro curtains that delay reading or clicking.
 
 ### Frequency decides
 
 | How often | What to do |
 | --- | --- |
 | Constantly (menus, tabs, every hover in a list) | Snappy: 80–160 ms |
-| Often (buttons, toggles, form feedback) | Responsive with tactile feel: 140–220 ms |
-| Occasionally (modals, drawers, showcase reveals) | Smooth & deliberate: 260–450 ms |
-| Once (first load, signature stage) | Choreographed delight: 500–1100 ms with staggered delays (`60–120 ms`) |
+| Often (buttons, toggles, sliding pills, form feedback) | Responsive with tactile feel: 140–240 ms |
+| Occasionally (modals, drawers, view crossfades, number counts) | Smooth & deliberate: 240–420 ms |
+| Once (first load, choreographed hero entrance) | Choreographed delight: 500–950 ms with tight staggered delays (`60–90 ms`) |
 
 Never make someone wait for an animation to finish before they can click or read. Never hide content permanently at `opacity: 0` if JS or scroll observers fail.
 
 ### Technique
 
-- Easing: strong ease-out for entrances (`cubic-bezier(0.16, 1, 0.3, 1)`), gentle spring (`cubic-bezier(0.34, 1.56, 0.64, 1)`) only for playful/tactile micro-interactions, ease-in-out for continuous position shifts.
+- Easing: strong ease-out for entrances and gliding indicators (`cubic-bezier(0.16, 1, 0.3, 1)`), gentle spring (`cubic-bezier(0.34, 1.56, 0.64, 1)`) only for playful/tactile micro-interactions, ease-in-out for continuous position shifts.
 - Animate `transform`, `opacity`, `filter`, and `clip-path`. Never animate layout properties (`width`, `height`, `top`, `left`).
-- Enter from `scale(0.95)` and `opacity: 0`, not `scale(0)`.
+- Enter from `scale(0.95)`–`scale(0.97)` and `opacity: 0`, never `scale(0)`.
 - Popovers and menus scale from where they were triggered (`transform-origin` at the trigger).
-- Buttons respond to press (`:active { transform: scale(0.97); }`).
-- **Deliberate depth:** Instead of flat `1px` boxes everywhere or identical Tailwind shadows, use layered tonal surfaces, subtle directional lighting/highlights, or soft large-radius ambient shadows on key floating elements when the vibe calls for warmth, luxury, or tactility.
+- **Deliberate depth:** Instead of flat `1px` boxes everywhere or identical Tailwind shadows, use tonal bands, collapsed `1px` hairline grids, or soft large-radius ambient shadows strictly on true elevated/floating elements.
 
 ### Reduced motion
 

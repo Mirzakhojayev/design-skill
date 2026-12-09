@@ -40,11 +40,20 @@ Each level changes concrete settings, so the answer changes the build, not just 
 | Type scale ratio | 1.2–1.25 | 1.25–1.333 | 1.333–1.5 | 1.5+ or deliberately extreme contrasts |
 | Display size (desktop hero) | 48–64 px | 56–88 px | 72–140 px | Whatever the concept needs, up to full-bleed type |
 | Palette | Tinted neutrals + one accent | Neutrals + one accent + one supporting color | Wider palette; color can carry whole sections | Color as a primary material; full-bleed fields, inversions |
-| Motion | Responds to the user only (hover, press, focus) | One orchestrated moment + responsive states | Several moments, scroll-linked reveals on key sections | Motion as a core material; scroll-driven scenes, cursor-aware effects |
+| Default Motion Tier | **Subtle** | **Refined** *(default)* | **Kinetic** | **Kinetic** *(full spatial motion)* |
 | Shaders, WebGL, 3D | No | Only if it is the signature and the subject earns it | Allowed where the subject supports it | Allowed; always with a static fallback |
 | Imagery | Clean, well-lit, conventional crops | Art-directed: consistent grade and crop | Large, cropped with intent, image-led sections | Images as composition: masks, collage, scale contrasts |
 | Words per screen | ~80 | ~60–80 | ~40–60 | As few as the concept allows |
 | Risk you may take with convention | None | Small | Real | Large, but every task still completable |
+
+### Motion tier overrides (no extra question needed)
+
+Motion auto-maps from Q1 (defaulting to **Refined** at `Distinctive`) so the kickoff stays capped at 3 questions. If the user's prompt mentions motion explicitly, override the default tier immediately and apply the matching rules in [craft-layout-motion.md](craft-layout-motion.md):
+
+- **Static** (*"no animation"*, *"no motion"*, *"static"*): Zero decorative motion, no Hero Living Moment, instant state swaps.
+- **Subtle** (*"minimal motion"*, *"calm"*, *"subtle"*): Crisp hover/press/focus, gliding active indicators, icon morphs, calm hero entrance.
+- **Refined** *(default at `Distinctive`)*: Choreographed hero entrance, Hero Living Moment, gliding tab/pill indicators, continuous number & state transitions, calm scroll craft (photo scale/sticky sync), and tactile micro-feedback.
+- **Kinetic** (*"interactive"*, *"kinetic"*, *"motion-heavy"*, *"animated"*): Everything in Refined plus richer scroll-driven choreography, deeper parallax/sticky-stage transitions, and richer hero/canvas physics.
 
 The floor ([floor.md](floor.md)) is identical at every level: Experimental changes the look, never whether the page works.
 
@@ -64,7 +73,7 @@ Ask this unless the prompt already states a clear aesthetic mood. This keeps the
 
 Map loose wording in prompts: "Apple-like", "Google", "enterprise", "clean SaaS", "ERP", "modern product", "bright tech" → Flagship Product & Enterprise (Light). "Dark mode", "black", "Next.js", "Vercel", "shadcn", "developer", "monochrome dark", "Palantir" → Stark Monochrome Tech (Dark). "Classy", "elegant", "luxury", "refined" → Sleek & Minimal Luxury. "Warm", "magazine", "organic", "cozy", "artisan" → Editorial & Warm. "Fun", "colorful", "friendly", "playful", "vibrant" → Playful & Tactile. "Brutalist", "edgy", "poster", "gallery", "Swiss" → Bold Poster & Avant-Garde.
 
-Use the chosen vibe to filter your seven candidate worlds in step 4 ([directions.md](directions.md)) and your palette and typography choices in step 7 ([craft-type-color.md](https://www.google.com/search?q=craft-type-color.md)).
+Use the chosen vibe to filter your seven candidate worlds in step 4 ([directions.md](directions.md)) and your palette and typography choices in step 7 ([craft-type-color.md](craft-type-color.md)).
 
 ## Q3: Real material (or ambiguous subject)
 
