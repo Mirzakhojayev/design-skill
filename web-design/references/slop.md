@@ -13,8 +13,9 @@ The ID after each item is what `lint.mjs` reports. Items without an ID are check
 | Tell | Why it reads as AI | Instead | ID |
 | --- | --- | --- | --- |
 | Purple-to-blue or violet gradients, violet glows, lavender accents | The single most recognized AI-page color; it came from early AI product branding and every model learned it | A palette from the direction's world | `slop/violet` |
+| **Dark-navy (`#090F19`–`#0F172A`) + glowing sky-blue/cyan (`#38BDF8`/`#3B82F6`) buttons + faint background grid** | The #1 LLM-generated B2B/enterprise SaaS template look | Choose **Flagship Product Light** (`#FFFFFF`/`#F5F5F7`, Apple/Google Antigravity/Ramp discipline) or **Stark Monochrome Dark** (true neutral carbon `#09090B` + `1px` zinc borders `#27272A` + pure-white `#FAFAFA` CTAs, Next.js/shadcn/ui discipline—zero navy tint, zero button glow) | `slop/dark-navy-saas` |
 | Cream ground (near `#F4F1EA`) + high-contrast serif + terracotta accent (near `#D97757`) | Became the "tasteful" model default once purple was banned | Only if the direction's world is genuinely that, and then with a distinct type voice | `slop/cream-terracotta` |
-| Near-black ground (`#0A0A0A`–`#111`) with a single acid-green, lime or vermilion accent | The "dev tool" default | A dark palette that carries a hue from the world, not a neutral void plus neon | `slop/near-black-acid` |
+| Near-black ground (`#0A0A0A`–`#111`) with a single acid-green, lime or vermilion accent | The "dev tool" default | Either **Stark Monochrome Carbon** (pure white CTAs, neutral zinc hairlines, zero neon) or a dark palette carrying a genuine muted hue from the world | `slop/near-black-acid` |
 | **Skill house-style rut:** cool stone-gray ground (`#D8D5CC`–`#E8ECE7`) + charcoal-slate band + rust/amber/cobalt accent + `1px` sharp hairline boxes + `IBM Plex Mono` corner spec codes | Became this skill's own accidental mono-aesthetic once purple and cream-terracotta were banned; makes a bakery, a luxury watch and a tech startup all look like an industrial blueprint | Match palette, surface and metadata density to the chosen **vibe** ([questions.md](questions.md)). Use industrial blueprint styling *only* when the subject and vibe explicitly call for technical/architectural craft | — |
 | Gradient text (`background-clip: text`) | Decoration standing in for hierarchy | Weight, size or a solid color | `slop/gradient-text` |
 | Gray text on colored backgrounds | Looks washed out and often fails contrast | Tint secondary text from the background hue | — |
@@ -34,8 +35,8 @@ The ID after each item is what `lint.mjs` reports. Items without an ID are check
 | Tell | Why it reads as AI | Instead | ID |
 | --- | --- | --- | --- |
 | **Default 7-band skeleton** (sticky 72px nav + 50/50 split hero + uniform card grid + dark inverted 4-step band + 2-col form + 4-col footer) at `Distinctive` or above | Feels like an AI assembly line even with custom colors and fonts | Pick one of the distinct page architectures in [craft-layout-motion.md](craft-layout-motion.md) | — |
-| Rows of identical rounded cards (icon + heading + text) as the page structure | The universal "features" block | Vary structure: a list, a table, a sequence, a diagram, one large item and several small | — |
-| Cards inside cards | Nesting with no meaning | One container level | `slop/nested-cards` |
+| Rows of identical rounded cards (icon + heading + text) as the page structure | The universal "features" block | Vary structure: a collapsed `1px` hairline grid, a clean table, a sequence, a diagram, or one large feature beside tight captions | — |
+| Cards inside cards | Nesting with no meaning; classic enterprise AI clutter | Flat-first layout: one container level, hairline dividers, or tonal bands ([craft-layout-motion.md](craft-layout-motion.md)) | `slop/nested-cards` |
 | Hero-metric block: huge number, small label, three stats, gradient accent | Fake dashboard energy | Numbers in sentences, or one real figure set large because it's the offer | — |
 | Section numbers (01 / 02 / 03) when the content isn't a sequence | Decoration pretending to be structure | Number only real steps | `slop/section-numbers` |
 | Everything centered, every section the same width and rhythm | No hierarchy, no pacing | Vary alignment, width and density between sections | — |
@@ -45,9 +46,10 @@ The ID after each item is what `lint.mjs` reports. Items without an ID are check
 
 | Tell | Why it reads as AI | Instead | ID |
 | --- | --- | --- | --- |
+| **Fake app chrome & SaaS theater** (macOS 3-dot window traffic lights, pulsing green `"99.99% SLA"` / `"LIVE SANDBOX"` navbar pills, glowing CTA box-shadows, cursor spotlight gradients on dark panels) | Instant tell of an LLM-generated SaaS demo rather than a real flagship software site | Frameless or crisp `1px`-bordered authentic UI surfaces (shadcn/ui, Stripe, Apple, Google Antigravity discipline), calm static metadata, and monochrome or solid non-glowing CTAs | `slop/fake-app-chrome` |
 | **Lazy placeholder logo mark** (a single rotated diamond/square, plain dot, or generic box next to plain text) | Looks unfinished and instantly signals a template when no client logo was supplied | Craft a bespoke SVG monogram, crest, or brand symbol tailored to the subject and reuse it in header, footer, and favicon ([imagery.md](imagery.md)) | — |
 | **Crude hand-coded geometric SVGs standing in for real photography** of physical products, food, rooms, architecture, or sculptures | Instant "AI HTML demo" tell; flat vector shapes cannot replace material light and texture | Generate art-directed imagery or fetch verified photos ([imagery.md](imagery.md)); reserve SVG for logos, icons, and diagrams | — |
-| The same default gray drop shadow (`0 4px 6px rgba(0,0,0,.1)` and friends) slapped on every box | Default Tailwind look | Intentional depth strategy for the vibe: tonal layering, subtle directional light, crisp borders, or soft atmospheric shadows only on true elevated/floating elements | `slop/same-shadow` |
+| The same default gray drop shadow (`0 4px 6px rgba(0,0,0,.1)` and friends) slapped on every box | Default Tailwind look | Intentional depth strategy for the vibe: tonal layering, crisp hairline dividers, or soft atmospheric shadows only on true elevated/floating elements | `slop/same-shadow` |
 | One border-radius on everything, regardless of size | No system | Radius scaled to element size, or a deliberate sharp system | — |
 | Glassmorphism (blur + translucency) as decoration | Trend residue | Only where something actually sits over rich photography or motion | `slop/glass` |
 | A colored bar down one side of a rounded card | Generated "callout" look | Full border, tint or a leading label | `slop/side-stripe` |

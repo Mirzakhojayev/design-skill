@@ -4,12 +4,12 @@ One round, at the start of a full run, before any design work. Never on the ligh
 
 ## Why ask at all
 
-A full run is long and expensive. The two things you can't reliably infer from a short prompt are **how far** the user wants the design to go and **what visual feel** will satisfy them. Guessing wrong—giving a stark brutalist grid to someone who wanted warm luxury, or a quiet editorial page to someone who wanted kinetic futuristic energy—wastes the whole run. A single short round removes that risk without turning the job into an interview.
+A full run is long and expensive. The two things you can't reliably infer from a short prompt are **how far** the user wants the design to go and **what visual feel** will satisfy them. Guessing wrong—giving a stark brutalist grid to someone who wanted warm luxury, or a glowing dark SaaS dashboard to someone who wanted Apple-grade light precision—wastes the whole run. A single short round removes that risk without turning the job into an interview.
 
 ## Rules
 
 - **At most three questions**, in one card or one message. Each has a recommended default, marked as such.
-- **Skip what's already answered.** Check the prompt, attached files, `PRODUCT.md` and `DESIGN.md` first. "Make it wild" answers Q1. "Sleek and futuristic" answers Q2. Attached photos answer Q3.
+- **Skip what's already answered.** Check the prompt, attached files, `PRODUCT.md` and `DESIGN.md` first. "Make it wild" answers Q1. "Clean like Apple" or "dark like Vercel" answers Q2. Attached photos answer Q3.
 - **If nothing is left to ask, don't ask.** Say in one line which level, vibe and assumptions you're using, then start.
 - **Use a structured question tool if you have one** (a multiple-choice card). Otherwise ask in one plain message with numbered options, and say that replying "go" accepts the defaults.
 - **"You decide", "go", or no answer** means the defaults apply. In a run with nobody to answer (scheduled, headless, batch), don't wait: use the defaults and say so in the design notes.
@@ -50,20 +50,21 @@ The floor ([floor.md](floor.md)) is identical at every level: Experimental chang
 
 ## Q2: What visual vibe fits best?
 
-Ask this unless the prompt already states a clear aesthetic mood. This keeps the skill from forcing one house style (like austere brutalism) onto a user who wanted warmth, luxury, playfulness or futuristic polish.
+Ask this unless the prompt already states a clear aesthetic mood. This keeps the skill from forcing one house style (like austere brutalism or dark-navy AI SaaS) onto a user who wanted warmth, luxury, Apple-grade light clarity, or stark monochrome developer precision.
 
 | Option | Description to show the user |
 | --- | --- |
+| Flagship Product & Enterprise (Light) | Luminous white/soft-neutral surfaces, monumental type, crisp product showcases, purposeful kinetic motion (Apple, Google Antigravity, Stripe, Ramp). |
+| Stark Monochrome Tech (Dark) | True carbon-black ground, razor-sharp 1px hairlines, pure-white primary actions, zero neon glow (Next.js / Vercel, shadcn/ui, Palantir, Raycast). |
 | Editorial & Warm | Magazine typography, natural light, generous space, human storytelling. |
 | Sleek & Minimal Luxury | Quiet confidence, restrained palette, crisp proportions, refined surfaces. |
-| Kinetic & Futuristic Tech | Luminous or high-craft dark surfaces, precision geometry, responsive motion. |
 | Playful & Tactile | Saturated color, expressive type, physical charm, lively micro-interactions. |
 | Bold Poster & Avant-Garde | Oversized graphic type, high-contrast color fields, architectural grids. |
 | Match the subject (recommended) | Let the subject and audience dictate the visual world. |
 
-Map loose wording in prompts: "classy", "elegant", "luxury", "Apple-like", "refined" → Sleek & Minimal Luxury. "Warm", "magazine", "organic", "cozy", "artisan" → Editorial & Warm. "Tech", "futuristic", "cyber", "high-tech", "interactive" → Kinetic & Futuristic Tech. "Fun", "colorful", "friendly", "playful", "vibrant" → Playful & Tactile. "Brutalist", "edgy", "poster", "gallery", "Swiss" → Bold Poster & Avant-Garde.
+Map loose wording in prompts: "Apple-like", "Google", "enterprise", "clean SaaS", "ERP", "modern product", "bright tech" → Flagship Product & Enterprise (Light). "Dark mode", "black", "Next.js", "Vercel", "shadcn", "developer", "monochrome dark", "Palantir" → Stark Monochrome Tech (Dark). "Classy", "elegant", "luxury", "refined" → Sleek & Minimal Luxury. "Warm", "magazine", "organic", "cozy", "artisan" → Editorial & Warm. "Fun", "colorful", "friendly", "playful", "vibrant" → Playful & Tactile. "Brutalist", "edgy", "poster", "gallery", "Swiss" → Bold Poster & Avant-Garde.
 
-Use the chosen vibe to filter your seven candidate worlds in step 4 ([directions.md](directions.md)) and your palette and typography choices in step 7 ([craft-type-color.md](craft-type-color.md)).
+Use the chosen vibe to filter your seven candidate worlds in step 4 ([directions.md](directions.md)) and your palette and typography choices in step 7 ([craft-type-color.md](https://www.google.com/search?q=craft-type-color.md)).
 
 ## Q3: Real material (or ambiguous subject)
 
@@ -85,5 +86,5 @@ If they choose to attach, wait for the files before step 4. That is the only tim
 For the prompt "landing page for my pottery studio", with nothing attached:
 
 1. **How adventurous should the design be?** Classic · Distinctive (recommended) · Bold · Experimental
-2. **What visual vibe fits best?** Editorial & Warm · Sleek & Minimal Luxury · Kinetic & Futuristic Tech · Playful & Tactile · Bold Poster & Avant-Garde · Match the subject (recommended)
+2. **What visual vibe fits best?** Flagship Product & Enterprise (Light) · Stark Monochrome Tech (Dark) · Editorial & Warm · Sleek & Minimal Luxury · Playful & Tactile · Bold Poster & Avant-Garde · Match the subject (recommended)
 3. **What real material can the page use?** I'll attach images · I have real details · Make it all up (recommended)

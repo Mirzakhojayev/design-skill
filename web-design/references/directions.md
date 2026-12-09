@@ -12,18 +12,19 @@ Use these real-world references strictly as **taste and craft anchors**—borrow
 
 | Vibe | Real-world craft benchmarks | What to study (not copy) |
 | --- | --- | --- |
+| **Flagship Product & Enterprise (Light)** | Apple, Google Antigravity, Stripe, Ramp, Notion | Luminous white/soft-neutral canvases (`#FFFFFF` / `#F5F5F7`), monumental display clarity, real tactile/physics-led product motion, crisp frameless light-mode UI sheets, single restrained accent or monochrome CTAs, zero nested-card clutter |
+| **Stark Monochrome Tech (Dark)** | Next.js / Vercel, shadcn/ui, Palantir, Raycast, Linear | True neutral carbon-black (`#000000`–`#09090B`), razor-sharp `1px` neutral zinc hairlines (`#27272A`), pure-white inverted primary buttons (`#FAFAFA` fill + `#09090B` text), zero navy-blue mud, zero neon glows, color strictly for tiny semantic signals |
 | **Editorial & Warm** | Aesop, Kinfolk, Cereal Magazine, Flamingo Estate | Photography-first rhythm, generous breathing room, quiet editorial serif + sans pairing, warm natural light |
-| **Sleek & Minimal Luxury** | Bottega Veneta, Rimowa, Apple, Dieter Rams / Braun | Extreme restraint, crisp architectural proportions, material lighting, zero visual clutter |
+| **Sleek & Minimal Luxury** | Bottega Veneta, Rimowa, Dieter Rams / Braun, Bang & Olufsen | Extreme restraint, crisp architectural proportions, material lighting, zero visual clutter |
 | **Maximalist / Opulent Luxury** | Gucci editorial campaigns, Buly 1803, Caffè Marchesi, La Mamounia | Rich jewel/velvet palettes, chiaroscuro photography, ornate framing, dramatic high-contrast serif typography |
-| **Kinetic & Futuristic Tech** | Teenage Engineering, Linear, Stripe, Nothing | Tactile hardware-inspired micro-interactions, precision grids, responsive live product demos, purposeful motion |
 | **Playful & Tactile** | Oatly, Figma Config, Poolsuite, Vacation Inc. | Fearless saturated color, expressive display typography, physical charm, joyful interactive details |
-| **Bold Poster & Avant-Garde** | Studio Dumbar, Swiss International Style, Awwwards SOTD editorial studios | Extreme scale contrast, unconventional navigation, horizontal rails, layered collage and type-as-image |
+| **Bold Poster & Avant-Garde** | Studio Dumbar, Swiss International Style, Teenage Engineering, Awwwards SOTD studios | Extreme scale contrast, unconventional navigation, horizontal rails, tactile hardware precision, type-as-image |
 
 ## 1. Name the rut
 
 Write down two things before generating anything:
 
-- **The category default**: the page every competitor ships. For a SaaS tool: dark hero, gradient glow, product screenshot in a tilted frame, logo strip, three feature cards. For a restaurant: full-bleed food photo, script logo, centered "Reserve" button.
+- **The category default**: the page every competitor ships. For a SaaS/ERP tool: dark navy hero, glowing cyan button, pulsing green SLA dot, macOS 3-dot product mockup, logo strip, three feature cards. For a restaurant: full-bleed food photo, script logo, centered "Reserve" button.
 - **Its predictable opposite**: what a model reaches for when told to avoid the default. For SaaS: warm cream editorial with a serif, or cool stone-gray architectural blueprint with `IBM Plex Mono` corner codes. For a restaurant: brutalist black-and-white type.
 
 Both are off-limits as directions. If the brief's own words describe a vivid picture (a product name, a metaphor), its most literal reading joins the rut too: you may use it for at most one candidate.
@@ -43,7 +44,7 @@ Check the spread: if more than three of the seven share one material family (all
 
 ## 3. Three directions
 
-Pick the three strongest worlds, from different families, and develop each into a full direction—committing each to a distinct **page architecture** from [craft-layout-motion.md](craft-layout-motion.md):
+Pick the three strongest worlds, from different families, and develop each into a full direction—committing each to a distinct **page architecture** from [craft-layout-motion.md](https://www.google.com/search?q=craft-layout-motion.md):
 
 ```markdown
 ### <Direction name>
