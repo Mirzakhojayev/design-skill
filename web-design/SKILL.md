@@ -3,7 +3,7 @@ name: web-design
 description: Designs and builds websites, landing pages and the UI sections that make them up (heroes, navs, pricing, forms, footers) so they look deliberately designed, not AI-generated. Use when asked to create, design, redesign, restyle or adjust a site, page or section, including small changes to a design it built, or when the user says a design looks generic, plain or AI-made. A new page gets one short round of questions, then a planned, reviewed build; a small edit gets a quick pass that keeps the existing design and checks quality. Not for dashboards, app screens, backend work or non-visual code.
 compatibility: Works in any agent that reads Agent Skills. Scripts need Node 18+; screenshots need Playwright with Chromium. Both are optional, with fallbacks.
 metadata:
-  version: "0.4.0"
+  version: "0.5.0"
 ---
 
 # Web Design
@@ -91,9 +91,9 @@ Output, in `.web-design/notes.md`: the chosen world, the page architecture, the 
 
 Read [copy.md](references/copy.md). Write every word on the page before any layout: headline, subhead, actions, section headings, body, proof, footer, form labels and errors. Layout serves words; words written into a layout come out as filler.
 
-### 6. Source the images
+### 6. Source the images & craft the brand mark
 
-Read [imagery.md](references/imagery.md) and get the images before planning the layout: the user's assets, then art-directed generated images or verified free photos, then built visuals (only for software UI, diagrams, or type-led concepts). **Never use crude hand-coded SVGs to stand in for physical products, rooms, food, or architecture.**
+Read [imagery.md](references/imagery.md) and get the images before planning the layout: the user's assets, then art-directed generated images or verified free photos, then built visuals (only for software UI, diagrams, or type-led concepts). **Never use crude hand-coded SVGs to stand in for physical products, rooms, food, or architecture.** If no logo was provided, design a bespoke SVG brand mark/monogram (never a generic rotated square or dot) and reuse it in the header, footer, and favicon.
 
 This comes before the plan on purpose. A layout drawn around a photo you then can't find has to be redesigned mid-build. Look at every candidate image before you accept it, and record in `.web-design/notes.md` what you actually have: each image with its file, subject and source, or "no photos: built visuals" and what you'll build instead. The plan in step 7 is designed around that list, never around images you hope to find.
 

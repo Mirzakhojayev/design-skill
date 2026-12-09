@@ -45,6 +45,7 @@ The ID after each item is what `lint.mjs` reports. Items without an ID are check
 
 | Tell | Why it reads as AI | Instead | ID |
 | --- | --- | --- | --- |
+| **Lazy placeholder logo mark** (a single rotated diamond/square, plain dot, or generic box next to plain text) | Looks unfinished and instantly signals a template when no client logo was supplied | Craft a bespoke SVG monogram, crest, or brand symbol tailored to the subject and reuse it in header, footer, and favicon ([imagery.md](imagery.md)) | — |
 | **Crude hand-coded geometric SVGs standing in for real photography** of physical products, food, rooms, architecture, or sculptures | Instant "AI HTML demo" tell; flat vector shapes cannot replace material light and texture | Generate art-directed imagery or fetch verified photos ([imagery.md](imagery.md)); reserve SVG for logos, icons, and diagrams | — |
 | The same default gray drop shadow (`0 4px 6px rgba(0,0,0,.1)` and friends) slapped on every box | Default Tailwind look | Intentional depth strategy for the vibe: tonal layering, subtle directional light, crisp borders, or soft atmospheric shadows only on true elevated/floating elements | `slop/same-shadow` |
 | One border-radius on everything, regardless of size | No system | Radius scaled to element size, or a deliberate sharp system | — |

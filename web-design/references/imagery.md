@@ -7,8 +7,16 @@ Images carry most of a website's first impression. A strong photograph or a stri
 Whenever the subject is physical or place-based (products, hardware, ceramics, clothing, food, architecture, interiors, art installations, venues, people), **real photography or art-directed generated imagery is mandatory** if your environment has image generation or image search.
 
 - **Never substitute crude hand-coded SVGs for physical objects or scenes.** Flat vector rectangles or gradients standing in for a ceramic vase, a synthesizer chassis, a dish, or a concrete hall instantly read as an "AI HTML demo."
-- **Reserve inline SVG strictly for:** logos/brand marks, UI icons, technical schematics/diagrams, maps, and interactive data visualizations.
+- **Reserve inline SVG strictly for:** bespoke brand marks/logos, UI icons, technical schematics/diagrams, maps, and interactive data visualizations.
 - **Standalone single-file HTML rule:** When delivering a single self-contained HTML file with no `assets/` folder, do **not** drop photography just to keep the file text-only. Either embed compressed generated/fetched images cleanly (resize to display width, export as JPEG/WebP, inline as `data:image/...;base64,...`) or use verified direct open-license image URLs you fetched in this session.
+
+## Brand Mark & Logo (when none is supplied)
+
+If the user provides a logo file, use it cleanly with proper padding and contrast. **If no logo is provided, design a bespoke SVG brand mark yourself** rather than settling for plain text or a lazy geometric placeholder:
+
+- **Craft a real emblem, monogram, or symbol** drawn from the direction's world and vibe—for example: an interlocked calligraphic monogram inside a fine crest (luxury/hospitality), an iconic architectural or kiln silhouette (craft/studio), a crisp negative-space geometric glyph (tech/hardware), or a custom stylized wordmark lockup.
+- **Never ship a lazy placeholder mark:** no single rotated square/rhombus, plain circle/dot, generic rounded box, or emoji sitting next to the brand name.
+- **Keep it cohesive and reusable:** match the SVG's stroke weight and geometry to the display typeface, size it crisply (`28–40 px` mark height in the nav), and reuse that exact mark in the header, footer, and inline `<link rel="icon">` favicon. Mark it as generated in `PRODUCT.md` so the client can swap in a final trademarked logo later.
 
 ## The order of sources
 
