@@ -3,7 +3,7 @@ name: web-design
 description: Designs and builds websites, landing pages and the UI sections that make them up (heroes, navs, pricing, forms, footers) so they look deliberately designed, not AI-generated. Use when asked to create, design, redesign, restyle or adjust a site, page or section, including small changes to a design it built, or when the user says a design looks generic, plain or AI-made. A new page gets one short round of questions, then a planned, reviewed build; a small edit gets a quick pass that keeps the existing design and checks quality. Not for dashboards, app screens, backend work or non-visual code.
 compatibility: Works in any agent that reads Agent Skills. Scripts need Node 18+; screenshots need Playwright with Chromium. Both are optional, with fallbacks.
 metadata:
-  version: "0.9.5"
+  version: "0.10.0"
 ---
 
 # Web Design
@@ -43,12 +43,17 @@ This skill runs in many agents and models. Use these capabilities if you have th
 | --- | --- | --- |
 | A structured question tool (multiple-choice card) | The question round | Ask the same questions in one plain message |
 | Sub-agents (a fresh context you can hand a task to) | Blind hero and page reviews | Review your own screenshots as a stranger would, using only the inputs the reviewer would get |
-| Shell with Node 18+ | `lint.mjs`, `deal.mjs`, `shot.mjs` | Apply the checks by reading the code against [floor.md](references/floor.md) and [slop.md](references/slop.md); pick directions yourself (step 4) |
-| Playwright + Chromium | Screenshots and the render audit | Lint only, plus a careful read of the CSS at each breakpoint |
+| Shell with Node 18+ | `deal.mjs` (direction deal and the cross-project history), `shot.mjs` | Pick directions yourself (step 4) and keep the history by hand in `~/.web-design/history.json` |
+| Playwright + Chromium | `shot.mjs`: screenshots and every automated floor and slop check | Check the code by reading it against [floor.md](references/floor.md) and [slop.md](references/slop.md), plus a careful read of the CSS at each breakpoint |
 | Image generation | Custom imagery | Free photo sources or built visuals ([imagery.md](references/imagery.md)) |
 | Web search / fetch | Finding free photos, checking facts about the client | Built visuals; ask nothing extra |
 
-Scripts live in this skill's `scripts/` folder; `<skill-dir>` below means the folder this `SKILL.md` is in. Run them with that path, for example `node <skill-dir>/scripts/lint.mjs index.html`. `lint.mjs` and `deal.mjs` need nothing but Node. If `shot.mjs` reports Playwright missing, run `npm install && npx playwright install chromium` once in `<skill-dir>/scripts/`; if that isn't possible, take the fallback. Keep run files (screenshots, deal history) in `.web-design/` in the project, and suggest adding it to `.gitignore`.
+Scripts live in this skill's `scripts/` folder; `<skill-dir>` below means the folder this `SKILL.md` is in. Run them with that path, for example `node <skill-dir>/scripts/shot.mjs index.html`.
+
+- **`shot.mjs` checks the page as the browser renders it**, so it works the same for a single HTML file, React, Vue, Svelte or Tailwind. Give it the HTML file, or start the project's dev server and give it the URL (`node <skill-dir>/scripts/shot.mjs http://localhost:5173`). If it reports Playwright missing, run `npm install && npx playwright install chromium` once in `<skill-dir>/scripts/`; if that isn't possible, take the fallback.
+- **`deal.mjs` needs nothing but Node.** It keeps one history for all projects in `~/.web-design/history.json`, so the next site knows what the last ones looked like.
+
+Keep per-project run files (screenshots, notes) in `.web-design/` in the project, and suggest adding it to `.gitignore`.
 
 ## The full run
 
@@ -83,7 +88,7 @@ The full settings for each level and vibe are in [questions.md](references/quest
 
 ### 4. Choose a direction
 
-Read [directions.md](references/directions.md). Name the category's default page and its predictable opposite (both are off-limits), anchor your taste with the vibe's **craft benchmarks** (borrowing principles, never cloning layouts or assets), derive seven candidate worlds from the audience's culture, develop three into full directions—each committing to a specific **page architecture** from [craft-layout-motion.md](references/craft-layout-motion.md)—let `deal.mjs` pick among them, then raise the pick with one discipline borrowed from the runner-up.
+Read [directions.md](references/directions.md). First run `node <skill-dir>/scripts/deal.mjs --recent` to see what this skill's last sites looked like, in any project; their faces, hero compositions and photo moods are taken. Then name the category's default page and its predictable opposite (both are off-limits), anchor your taste with the vibe's **craft benchmarks** (borrowing principles, never cloning layouts or assets), derive seven candidate worlds from the audience's culture, develop three into full directions—each committing to a specific **page architecture** from [craft-layout-motion.md](references/craft-layout-motion.md)—let `deal.mjs` pick among them, then raise the pick with one discipline borrowed from the runner-up.
 
 Output, in `.web-design/notes.md`: the chosen world, the page architecture, the first-screen idea, the signature, the hero interactive/kinetic detail, and what you borrowed.
 
@@ -115,9 +120,8 @@ Read [floor.md](references/floor.md). Build the nav and the first screen only, w
 
 Then check it:
 
-1. `node <skill-dir>/scripts/lint.mjs <file>` and fix every `floor` and `slop` finding. Findings marked `check` need your judgment. If the user explicitly asked for a banned item, pass `--allow <id>` (e.g. `--allow slop/violet`) and note it.
-2. `node <skill-dir>/scripts/shot.mjs <file-or-url> --hero --out .web-design/shots/hero` (first screen at 1440 and 390 px, plus the render audit). Fix every `floor` finding.
-3. Hand the screenshots to a sub-agent with the hero prompt from [review.md](references/review.md). The reviewer gets the screenshots, the brief block and the level, and nothing else: not your reasoning, not the code.
+1. `node <skill-dir>/scripts/shot.mjs <file-or-url> --hero --out .web-design/shots/hero` (first screen at 1440 and 390 px, plus every automated check). Fix every `floor` and `slop` finding. Findings marked `check` need your judgment; `should` is advice. If the user explicitly asked for a banned item, pass `--allow <id>` (e.g. `--allow slop/violet`) and note it.
+2. Hand the screenshots to a sub-agent with the hero prompt from [review.md](references/review.md). The reviewer gets the screenshots, the brief block and the level, and nothing else: not your reasoning, not the code.
 
 If the reviewer says `fix`, fix and review once more. Two rounds maximum; then move on.
 
@@ -127,16 +131,17 @@ Build every section from the plan. Every interactive element gets all its states
 
 ### 10. Review the page once
 
-1. Run `lint.mjs` on every changed file.
-2. Run `node <skill-dir>/scripts/shot.mjs <file-or-url> --out .web-design/shots/page` (full-page and first-screen screenshots at 1440 and 390 px, plus the render audit). Add `--widths 1440,1024,768,390` if the layout changes a lot between breakpoints.
-3. Hand the screenshots and audit to a fresh sub-agent with the page prompt and rubric from [review.md](references/review.md) (including the Human Gut-Check).
+1. Run `node <skill-dir>/scripts/shot.mjs <file-or-url> --out .web-design/shots/page`. It scrolls the page one screen at a time like a visitor (`screen-<w>-NN.png`, so scroll-driven sections and fixed headers show as they really look), and runs every check at each position. Add `--widths 1440,1024,768,390` if the layout changes a lot between breakpoints. Fix every `floor` and `slop` finding.
+2. Hand the screen-by-screen screenshots and the findings to a fresh sub-agent with the page prompt and rubric from [review.md](references/review.md) (including the Human Gut-Check).
 
-Fix everything ranked `must` in one batch, plus as many `should` items as are quick. Re-run lint and shots to confirm the fixes, but don't start a second review round.
+Fix everything ranked `must` in one batch, plus as many `should` items as are quick. Re-run `shot.mjs` to confirm the fixes, but don't start a second review round.
 
 ### 11. Deliver
 
 1. Write `DESIGN.md` from [assets/DESIGN.template.md](assets/DESIGN.template.md) and `PRODUCT.md` from [assets/PRODUCT.template.md](assets/PRODUCT.template.md) in the project root, so later runs and edits keep this system and don't ask the same questions again.
-2. Hand off the page with short design notes in this shape:
+2. Record what shipped in the shared history, so the next site in any project avoids it. Take the faces, ground and hero from the `fingerprint:` line `shot.mjs` printed, and the photo mood and benchmark from your notes:
+   `node <skill-dir>/scripts/deal.mjs --log "display=<face>; text=<face>; ground=<tone + hex>; hero=<composition>; photo=<mood>; benchmark=<studied>; direction=<name>"`
+3. Hand off the page with short design notes in this shape:
 
 ```markdown
 **Direction:** <world> — <one sentence on why it fits this audience>
@@ -155,7 +160,7 @@ Keep the notes under 15 lines. The page should speak for itself.
 
 | Tier | Meaning | Where |
 | --- | --- | --- |
-| Floor | Never broken. Checked by `lint.mjs` and `shot.mjs` before delivery | [floor.md](references/floor.md) |
+| Floor | Never broken. Checked by `shot.mjs` before delivery | [floor.md](references/floor.md) |
 | Slop | Enforced bans on the AI look. Only the user's own words unlock one | [slop.md](references/slop.md) |
 | Finish | Polish. Reported, never blocking | [floor.md](references/floor.md), last section |
 

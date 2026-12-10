@@ -1,8 +1,8 @@
 {
   "name": "web-design-skill-scripts",
-  "version": "0.1.0",
+  "version": "0.10.0",
   "private": true,
-  "description": "Scripts for the web-design skill: lint.mjs and deal.mjs need no dependencies; shot.mjs needs Playwright.",
+  "description": "Scripts for the web-design skill: shot.mjs (screenshots and every floor and slop check on the rendered page, needs Playwright) and deal.mjs (direction deal and cross-project design history, needs only Node).",
   "type": "module",
   "engines": {
     "node": ">=18"

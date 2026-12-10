@@ -11,7 +11,7 @@ Switch to a full run for the affected section when the request needs a new visua
 1. **Read the system.** `DESIGN.md` and `PRODUCT.md` if they exist; otherwise the `:root` tokens and the nearest similar component on the page. Note the type scale, spacing scale, colors, radii, shadows and motion already in use.
 2. **Make the change within the system.** Reuse existing tokens and components. Add a new token only if nothing existing fits, and give it a name in the same style as the others.
 3. **Respect the slop list and the floor.** A small edit is the easiest place for a cliché to slip in (an eyebrow label on a new section, a default shadow, a fade-in). Read [slop.md](slop.md) if the change adds a new element.
-4. **Check it.** Run `node <skill-dir>/scripts/lint.mjs <changed files>` and fix `floor` and `slop` findings in the code you touched. If the change is visual, run `shot.mjs` and look at the affected area at 1440 and 390.
+4. **Check it.** Run `node <skill-dir>/scripts/shot.mjs <file-or-url>` (the dev-server URL in a framework project) and fix `floor` and `slop` findings in what you touched. Look at the affected area in the 1440 and 390 screenshots.
 5. **Update `DESIGN.md`** if you added or changed a token or a component.
 6. **Report in one or two lines**: what changed, and anything generated that should be replaced.
 

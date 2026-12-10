@@ -38,7 +38,7 @@ cp -r web-design .claude/skills/
 For OpenAI Codex, Gemini CLI, Cursor, GitHub Copilot, and others: copy the `web-design/` directory into your agent's respective skills folder. Check your specific agent's documentation for the exact path.
 
 ### Scripts (Optional but Recommended)
-The screenshot script requires Playwright to be installed once. `lint.mjs` and `deal.mjs` require Node 18+. 
+`shot.mjs` takes the screenshots and runs every automated check on the rendered page, so it works with any stack (a single HTML file, or your dev server's URL). It needs Playwright, installed once. `deal.mjs` needs only Node 18+.
 
 ```bash
 cd ~/.claude/skills/web-design/scripts
@@ -55,7 +55,7 @@ Simply ask your agent for a site or page:
 
 The skill triggers on requests to create, design, redesign, restyle, or adjust a site, page, or section—or when you mention that a design looks generic. In Claude Code, you can also invoke it directly by typing `/web-design`.
 
-**Note:** Run files (such as screenshots and deal history) are saved in a `.web-design/` folder in your project. You should add this directory to your `.gitignore`.
+**Note:** Run files (screenshots, notes) are saved in a `.web-design/` folder in your project; add it to your `.gitignore`. The design history that keeps sites from looking alike is shared across projects in `~/.web-design/history.json`.
 
 ## Repository Layout
 
@@ -76,9 +76,6 @@ web-design/                    # The skill (install this folder)
 │   └── edits.md               # The light path for small changes
 ├── assets/                    # DESIGN.md and PRODUCT.md templates
 └── scripts/
-    ├── lint.mjs               # Static floor and slop checks
-    ├── shot.mjs               # Screenshots and render audit (Playwright)
-    └── deal.mjs               # Weighted direction pick with history
-tests/                         # Fixture pages and a script that checks the scripts
-TESTING.md                     # How to test the skill in Claude Code, with test prompts
+    ├── shot.mjs               # Screenshots + floor and slop checks on the rendered page (Playwright)
+    └── deal.mjs               # Weighted direction pick + cross-project design history
 ```

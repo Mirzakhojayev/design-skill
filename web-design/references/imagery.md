@@ -88,6 +88,7 @@ A set of images that belong together is worth more than a set of individually go
 When you generate:
 
 - Write prompts from the direction and vibe: the world, the materials, the light, the palette, the lens ("overhead shot of glazed stoneware bowls on a raw plywood bench, soft north-window light, muted cobalt and ash palette, 50 mm").
+- **Take the light from the brand, not from "cinematic".** Left alone, generated photos drift to the same mood: misty, dusk, cool and desaturated, which made five v0.9 sites (a bike maker, an architect, an aircraft, a perfumer, a spa) look like one. Decide time of day, weather and grade from the subject and write them into the direction's "Photo mood" line: a gravel-bike maker can be hard midday sun on white limestone; a bakery is warm 6 am tungsten; a children's brand is flat bright overcast; a fintech can be crisp office daylight. Check the shared history (`deal.mjs --recent`) and don't repeat the photo mood of the last runs unless the brief demands it.
 - Keep one style across all images on a page; reuse the core of the prompt so every photo feels shot in the same session.
 - No real identifiable people, no celebrities, no real brands' logos or products. No text inside images; set text in HTML.
 - Check every result before using it: hands, faces, text artefacts and odd geometry give generated images away.

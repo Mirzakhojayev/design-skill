@@ -56,8 +56,8 @@ Copy from here:
 You are reviewing a finished website before it goes to the client. You did not build it and you will not be told why anything is the way it is.
 
 Inputs (and nothing else):
-- Full-page screenshots: <paths, at 1440 and 390 wide>
-- Render audit (automated checks): <paste the summary from shot.mjs>
+- Screenshots, one screen at a time in scroll order: <paths to fold-1440.png and screen-1440-NN.png, then fold-390.png and screen-390-NN.png>
+- Automated findings: <paste the findings list from shot.mjs>
 - What the site is: <subject, one line>
 - Who it's for: <audience and scene, one line>
 - What a visitor should do: <the one action>
@@ -90,6 +90,6 @@ At most 12 fixes. One line each, naming the section and what to change. Do not s
 
 ## After the page review
 
-Fix every `must` and the quick `should` items in one batch. Re-run `scripts/lint.mjs` and `shot.mjs` (if available) to confirm nothing regressed. There is no second review round: deliver.
+Fix every `must` and the quick `should` items in one batch. Re-run `shot.mjs` (if available) to confirm nothing regressed. There is no second review round: deliver.
 
 If any area scored 1–2 and you couldn't fix it in the batch, say so plainly in the design notes under "What would make it better".
