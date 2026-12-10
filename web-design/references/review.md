@@ -1,95 +1,75 @@
 # Reviews
 
-Two reviews, each done by someone who didn't build the page: the hero review (step 8) and the page review (step 10).
+Two reviews: the sketch comparison (step 4) and the final review (step 7). Both are done by someone who didn't build the design and sees only what a visitor sees.
 
-## Why a separate reviewer
+## Why a separate reviewer, and why comparison
 
-The model that built a page shares the blind spots that produced it. Asked to critique its own work, it mostly approves it. A reviewer in a fresh context, seeing only what a visitor sees, catches what the builder can't. That's why the reviewer gets screenshots and the brief, and never the code or your reasoning.
+The model that built a design shares the blind spots that produced it, and asked to grade its own work on a 1–5 scale it mostly approves. Two things make a review sharper: a fresh context that never saw your reasoning or code, and **comparison** instead of absolute scores. "Which of these three is most recognizable?" gets an honest answer; "rate this from 1 to 5" gets a 4.
 
-**Critically:** a page can pass every WCAG, lint, and no-slop checkbox and still feel like a sterile coding-agent wireframe. Both reviews below include a mandatory **Human Gut-Check**—any failure there is a `must` fix.
+- **With sub-agents:** start a fresh sub-agent, give it the prompt below with the placeholders filled, and point it to the image files. Add nothing else.
+- **Without sub-agents:** do it yourself as a separate step. Look only at the images and the inputs in the prompt, answer its questions literally, and write the result before you look at code again. Note "self-review" in the design notes.
 
-## How to run a review
-
-- **With sub-agents:** start a fresh sub-agent, give it the prompt below with the placeholders filled, and attach or point it to the screenshot files. Don't add anything else.
-- **Without sub-agents:** do the review yourself in a separate step. Look only at the screenshots and the inputs listed in the prompt, answer its questions literally, and write the result before reading any code again. Note "self-review" in the design notes.
-
-Fill the placeholders from your brief block and the question round. `<level>` is Classic, Distinctive, Bold or Experimental; `<vibe>` is the chosen visual vibe; `<motion>` is Static, Subtle, Refined, Kinetic or Cinematic.
+Fill the placeholders from `.web-design/notes.md`: subject, audience and scene, the one action or task, track and level.
 
 ---
 
-## A. Hero review prompt
-
-Copy from here:
+## A. Sketch comparison (step 4)
 
 ```text
-You are reviewing the first screen of a website that is still being built. You did not build it and you will not be told why anything is the way it is.
+You are choosing between three design sketches for the same brief. You did not make them and you won't be told what they were meant to be.
 
 Inputs (and nothing else):
-- Screenshots: <paths to the hero screenshots at 1440 and 390 wide>
-- What the site is: <subject, one line>
+- sheet.png: sketches A, B and C side by side, at 1440 and 390 wide: <path>
+- thumbs.png: the same three at thumbnail size: <path>
+- What it is: <subject, one line>
 - Who it's for: <audience and scene, one line>
-- What a visitor should do: <the one action>
-- Design level, vibe & motion: <level> · <vibe> · <motion>
+- What they should do: <the one action, or for an interface the main task>
+- Track and level: <Page | Site | Interface> · <Classic | Distinctive | Bold | Experimental>
 
-First line of your answer: `ship` or `fix`.
-Then at most five findings, one line each, worst first.
+Answer in this order:
+1. Thumbnail test. Looking only at thumbs.png, finish the sentence "It's the one with …" for each of A, B and C. Then say which answers name something only this business would have, and which are generic.
+2. Which sketch would a visitor still remember tomorrow, and why, in one line each.
+3. Which one makes the offer (or the task) clearest in five seconds?
+4. Your pick, in one line: A, B or C, and the one reason.
+5. The single biggest weakness of your pick, and one quality from another sketch that would fix it, if any.
 
-Ask yourself:
-1. Human Gut-Check: Does this first screen look like a real $50k design studio built it, or like an AI coding-agent demo? Would a real visitor pause and want to explore?
-2. Visual-first craft & authenticity: On physical/consumer/product/hospitality/brand sites, does real art-directed photography or motion media carry the hero (rather than walls of text, crude hand-coded geometric SVGs, or toy SVG dials/gauges)?
-3. In five seconds, can you tell what this is, who it's for and what to do? Is the action visible at both widths?
-4. Does anything look like a template or AI house-style rut (purple-neon, dark-navy + cyan SaaS, pastel status-dot pills, fake macOS window chrome, tiny ALL-CAPS eyebrows, gradient blobs, identical cards)?
-5. Is there one clear focal point, does the type/color/architecture match the chosen level, vibe & motion tier, and is 390px mobile clean with nothing cut off or cramped?
-
-Do not suggest code. Do not ask questions. Describe what you see and what is wrong.
+Be blunt. Don't suggest code. Don't ask questions.
 ```
 
-Act on every finding that's specific. Ignore findings that contradict the user's own words. If the answer was `fix`, fix and run the review once more; after the second round, move on regardless.
+Take the pick unless it fails the floor or the user's own words. Write the pick and the reason in one line in the notes.
 
 ---
 
-## B. Page review prompt and rubric
-
-Copy from here:
+## B. Final review (step 7)
 
 ```text
-You are reviewing a finished website before it goes to the client. You did not build it and you will not be told why anything is the way it is.
+You are reviewing a finished design before it goes to the client. You did not build it and you will not be told why anything is the way it is. The bar is an Awwwards Site of the Day.
 
 Inputs (and nothing else):
-- Screenshots, one screen at a time in scroll order: <paths to fold-1440.png and screen-1440-NN.png, then fold-390.png and screen-390-NN.png>
-- Automated findings: <paste the findings list from shot.mjs>
-- What the site is: <subject, one line>
+- Screenshots, one screen at a time in scroll order: <fold-1440.png and screen-1440-NN.png, then fold-390.png and screen-390-NN.png; for Site and Interface, the same for each page type>
+- Automated findings: <the findings list from shot.mjs>
+- What it is: <subject, one line>
 - Who it's for: <audience and scene, one line>
-- What a visitor should do: <the one action>
-- Design level, vibe & motion: <level> · <vibe> · <motion>
+- What they should do: <the one action, or for an interface the main task>
+- Track and level: <Page | Site | Interface> · <level>
 
-First, answer the mandatory Human Gut-Check bluntly (one line each):
-- Studio vs. AI demo: Does this feel like a real studio-shipped site or a coding-agent prototype?
-- Visual authenticity & density: Do cohesive art-directed photographs/media carry the visual weight (65–75% viewport on consumer/product/brand sites) with zero crude SVGs or toy SVG widgets?
-- Emotional satisfaction & motion fidelity: Would a real human visitor genuinely enjoy exploring this page, and does the choreography live up to its motion tier (e.g., masked reveals, full-bleed clip-path curtain wipes, sticky media crossfades, hover-photo indexes, and tonal rhythm at Experimental × Cinematic)?
+Answer in this order, one or two lines each:
+1. Thumbnail test: imagine the first screen (and, for Site or Interface, one inner screen) at 300 px wide. Finish "It's the one with …". Is that something only this business would have?
+2. Studio or demo: does this look like a studio designed it, or like something assembled from defaults? Name the exact parts that look assembled.
+3. The idea: is one idea still visible below the first screen and on inner pages, or does the page turn into a standard template after the top?
+4. Clarity: within five seconds, what is it, who is it for, what do you do? (Interface: can you see where to start and finish the main task within five seconds?)
+5. Craft: alignment, spacing rhythm, type details, image treatment, states. Name anything sloppy.
+6. Phone: is 390 px its own composition, or a squashed desktop? Anything cut off, overlapping or too small to tap?
+7. Average tells: any of these? A centered stack or boxed 50/50 hero; identical card rows; caps labels above every heading; a row of big numbers; same radius and shadow everywhere; fade-up on every section; purple or gradient text; stock situations; emoji icons; (Interface) the dark-sidebar + four-KPI-cards + line-chart template, pastel status pills, fake window chrome.
 
-Then score each area 1–5 (5 = a top studio would ship it), with one line of reason:
-1. First impression & delight: would a visitor remember and enjoy this site tomorrow?
-2. Clarity: what it is, who it's for and what to do, within five seconds
-3. Hierarchy: one focal point per screen; the eye knows where to go
-4. Typography: chosen for the subject and vibe, clear scale, comfortable reading
-5. Color & depth: coherent palette, purposeful accent, intentional surface depth
-6. Layout & architecture: breaks the default 7-band skeleton where appropriate; sections vary
-7. Imagery & visual-to-text density: cohesive art-directed photography or motion media carries the story; tight copy; zero fake SVGs or toy widgets
-8. Copy: specific, in the subject's language, no AI clichés or filler
-9. Mobile: a real composition at 390, not a squashed desktop
-10. Fit to level, vibe & motion: boldness, mood and kinetic/cinematic energy match what was asked for
-
-Then list fixes, worst first, each tagged:
-- `must`: broken, unreadable, inaccessible, fails the Human Gut-Check (feels like an AI demo, sterile wireframe, text-heavy when imagery should lead, or uses crude/toy SVGs beside photography), a slop-list item, or anything scored 1–2
-- `should`: clearly improves the page
+Then list at most 10 fixes, worst first, one line each naming where and what, tagged:
+- `must`: broken, unreadable, inaccessible, an average tell, fails the thumbnail test, or the idea is lost below the top
+- `should`: clearly improves the design
 - `could`: polish
 
-At most 12 fixes. One line each, naming the section and what to change. Do not suggest code. Do not ask questions.
+Don't suggest code. Don't ask questions.
 ```
 
-## After the page review
+## After the final review
 
-Fix every `must` and the quick `should` items in one batch. Re-run `shot.mjs` (if available) to confirm nothing regressed. There is no second review round: deliver.
-
-If any area scored 1–2 and you couldn't fix it in the batch, say so plainly in the design notes under "What would make it better".
+Fix every `must` and the quick `should` items in one batch, re-run `shot.mjs`, and deliver. There is no second round. If a `must` couldn't be fixed (often: real photos or facts are needed), say so plainly under "What would make it better" in the design notes.

@@ -1,23 +1,22 @@
 # web-design
 
-An Agent Skill that turns a single prompt and one short round of questions into a finished, distinctive website: designed, built, checked, and reviewed before you see it.
+An Agent Skill for designing websites and web interfaces that people recognize at a glance and remember: landing and product pages, multi-page sites and stores, and dashboards and app screens. One prompt, one short round of questions, and the skill explores concepts, compares them in the browser, then builds, checks and reviews before you see the result.
 
-**Version 0.7.0** · Introduced enterprise-grade aesthetic standards (Flagship Product Light & Stark Monochrome Dark), flat-first surface discipline, and strict bans on generic AI UI tropes.
+**Version 0.11.0** · Rebuilt around concepts sketched and compared in pixels, with three tracks (Page, Site, Interface).
 
-## How it Works
+## How it works
 
-Because language models pick the most probable choice on every design axis, AI-generated sites tend to look identical: Inter font, purple gradients, centered heroes, rows of identical cards, and fade-ins everywhere. This skill shifts away from template-heavy defaults toward art-directed, accessible, and distinct website designs by replacing probable choices with decided ones:
+Language models pick the most probable choice on every design axis, so AI-made sites look alike. Banning the clichés only leaves the next most probable choice, which is merely average. This skill spends its time where the difference is made: on a concept that belongs to the subject, chosen by looking at rendered options.
 
-1. **Asks once.** Presents one card with up to three questions to establish the visual vibe. The main one determines how adventurous the design should be (Classic, Distinctive, Bold, Experimental), with each level altering concrete structural settings.
-2. **Explores privately.** Generates seven candidate visual worlds from the audience's culture and three full directions. It utilizes vibe-based craft reference benchmarks with an explicit anti-cloning rule and enforces non-standard page architectures. V0.7.0 prioritizes two high-end aesthetic vibes: **Flagship Product Light** (luminous canvases) and **Stark Monochrome Dark** (true neutral carbon dark modes).
-3. **Plans & Writes.** It writes the copy first, then plans the system (palette, typography, wireframe) and mandates bespoke SVG brand marks if none are provided. 
-4. **Builds the hero first.** This includes applying upgraded kinetic motion guidelines and enforcing real art-directed photography for physical subjects. It dictates a strict **flat-first surface discipline**, utilizing full-bleed tonal bands, monochrome buttons, and collapsed 1px zinc hairline grids instead of generic nested cards. It is then reviewed blind by a sub-agent that only sees screenshots.
-5. **Builds the page & reviews.** Lints the code, captures screenshots, and runs a fresh-eyes review against a strict rubric. A human gut-check review gate ensures clean, high-contrast visual design—explicitly permanently banning the dark-navy SaaS aesthetic rut, fake macOS window chrome, glowing neon status pills, and low-contrast text pairings.
-6. **Delivers the result.** Outputs the page alongside short design notes, plus `DESIGN.md` and `PRODUCT.md` files to ensure future edits stay consistent.
+1. **Reads the brief and asks once.** Up to three questions; the main one is how adventurous the design should be (Classic, Distinctive, Bold, Experimental).
+2. **Picks a track.** **Page** (landing and product pages), **Site** (multi-page sites, stores, docs) or **Interface** (dashboards, app screens, tools). On sites and interfaces the concept is a design language every screen carries, not a hero effect.
+3. **Generates concepts.** About ten one-line ideas from the subject's own world, narrowed to three of different kinds, avoiding what recent designs used (a shared history across projects).
+4. **Sketches three and compares them.** Three rough screens rendered side by side and at thumbnail size; a fresh reviewer picks the one that is recognizable at a glance.
+5. **Builds the system, then the design,** section by section or page by page, with screenshots along the way.
+6. **Checks and reviews once.** `shot.mjs` runs accessibility, layout and AI-tell checks on the rendered page (any stack), and a fresh reviewer applies the thumbnail test.
+7. **Delivers** with short design notes, `DESIGN.md` and `PRODUCT.md`, and a list of every generated fact to replace before launch.
 
-*Note for small edits:* Requests like "change the button color" or "add an FAQ section" take a light path: no questions are asked, the existing system is kept, and quality checks are run immediately.
-
-**Scope:** Websites, landing pages, and website UI sections. *Not for dashboards, app screens, or documentation.*
+*Small edits* ("change the button color", "add an FAQ section") take a light path: no questions, the existing system kept, checks run.
 
 ## Installation
 
@@ -53,7 +52,7 @@ Simply ask your agent for a site or page:
 
 > *"Landing page for a pottery studio that runs beginner wheel classes in Edinburgh"*
 
-The skill triggers on requests to create, design, redesign, restyle, or adjust a site, page, or section—or when you mention that a design looks generic. In Claude Code, you can also invoke it directly by typing `/web-design`.
+The skill triggers on requests to create, design, redesign or restyle a page, site or interface (including dashboards and app screens), or when you say a design looks generic. In Claude Code, you can also invoke it directly by typing `/web-design`.
 
 **Note:** Run files (screenshots, notes) are saved in a `.web-design/` folder in your project; add it to your `.gitignore`. The design history that keeps sites from looking alike is shared across projects in `~/.web-design/history.json`.
 
@@ -61,21 +60,17 @@ The skill triggers on requests to create, design, redesign, restyle, or adjust a
 
 ```text
 web-design/                    # The skill (install this folder)
-├── SKILL.md                   # The contract, the 11-step run, and the light path
-├── references/                # Read on demand, one level deep
-│   ├── brief.md               # Reading the prompt; page and business types
-│   ├── questions.md           # The question round and the four level settings
-│   ├── directions.md          # Seven worlds, three directions, deal, raise
-│   ├── copy.md                # Headlines, actions, banned phrasing, generated proof
-│   ├── floor.md               # Measurable rules that hold at every design level
-│   ├── slop.md                # Enforced bans on the generic AI look
-│   ├── craft-type-color.md    # Choosing faces, scale, palettes, tokens
-│   ├── craft-layout-motion.md # Grids, pacing, compositions, motion by frequency
-│   ├── imagery.md             # Free sources only, art direction, generation
-│   ├── review.md              # Prompts for the blind hero and page reviewers
-│   └── edits.md               # The light path for small changes
+├── SKILL.md                   # Contract, tracks, the 8-step run, the light path
+├── references/                # Read at the step that needs them
+│   ├── concept.md             # Generating and choosing concepts; the thumbnail test
+│   ├── craft.md               # Type, color, composition and motion at award level; sketches
+│   ├── interface.md           # Site and Interface tracks: design language, dashboards, states
+│   ├── copy.md                # Voice, headlines, actions, generated content
+│   ├── imagery.md             # Sources, generation, art direction, brand mark
+│   ├── floor.md               # Accessibility, responsive and performance rules
+│   └── review.md              # Sketch comparison and final review prompts
 ├── assets/                    # DESIGN.md and PRODUCT.md templates
 └── scripts/
-    ├── shot.mjs               # Screenshots + floor and slop checks on the rendered page (Playwright)
-    └── deal.mjs               # Weighted direction pick + cross-project design history
+    ├── shot.mjs               # Screenshots, sketch sheets and every automated check (Playwright)
+    └── deal.mjs               # Shared design history across projects
 ```

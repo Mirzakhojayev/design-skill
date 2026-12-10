@@ -1,7 +1,7 @@
 # <Site name>: product brief
 
 <!--
-Template for the project's PRODUCT.md, written by the web-design skill at delivery (step 11) and read at the start of every later run,
+Template for the project's PRODUCT.md, written by the web-design skill at delivery (step 8) and read at the start of every later run,
 so the question round doesn't ask again. Mark each line (stated) if the user said it, or
 (inferred) if the skill decided it. The user's newer words always override this file.
 -->
@@ -12,13 +12,12 @@ so the question round doesn't ask again. Mark each line (stated) if the user sai
 - **Audience:** <who visits, and the scene they're in>
 - **The one action:** <verb + object, e.g. "Book a table">
 - **Page type:** <landing page, company site, portfolio, place, event, ...>
-- **Business type:** <software, product, service, place, ...>
+- **Track:** <Page | Site | Interface>
 - **Tone:** <two or three words that mean something>
 
 ## Question round answers
 
 - **Level:** <Classic | Distinctive | Bold | Experimental> (<chosen by user | default>)
-- **Vibe:** <Editorial & Warm | Sleek & Minimal Luxury | Kinetic & Futuristic Tech | Playful & Tactile | Bold Poster & Avant-Garde | Matched to subject> (<chosen by user | default>)
 - **Material:** <user attached assets | user gave real details | generated>
 - **Other answers:** <Q3 subject/audience clarification, if asked>
 

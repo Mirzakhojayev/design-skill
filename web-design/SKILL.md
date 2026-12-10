@@ -3,7 +3,7 @@ name: web-design
 description: Designs and builds websites and web interfaces that a visitor recognizes at a glance and remembers: landing and product pages, multi-page marketing sites and stores, and dashboards, app screens and tools. Use when asked to create, design, redesign or restyle any web page, site or UI, to make small changes to a design it built, or when the user says a design looks generic, plain or AI-made. A new design gets one short round of questions, then concepts sketched and compared in the browser before the build; a small edit gets a quick pass that keeps the existing design. Not for backend work or non-visual code.
 compatibility: Works in any agent that reads Agent Skills. Scripts need Node 18+; screenshots need Playwright with Chromium. Both are optional, with fallbacks.
 metadata:
-  version: "0.10.0"
+  version: "0.11.0"
 ---
 
 # Web Design

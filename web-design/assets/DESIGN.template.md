@@ -1,7 +1,7 @@
 ---
 version: alpha
 name: <Site name>
-description: <One sentence: the direction and its world>
+description: <One sentence: the concept and its world>
 colors:
   <ground-name>: "#RRGGBB"
   <ink-name>: "#RRGGBB"
@@ -57,15 +57,15 @@ components:
 ---
 
 <!--
-Template for the project's DESIGN.md, written by the web-design skill at delivery (step 11). Keep the section order below: it follows the
+Template for the project's DESIGN.md, written by the web-design skill at delivery (step 8). Keep the section order below: it follows the
 open DESIGN.md format, which other design tools and agents can read. Replace every <placeholder>.
-Token names should come from the direction's world (e.g. kiln-ash, cobalt), not generic names.
+Token names should come from the concept's world (e.g. kiln-ash, cobalt), not generic names.
 Delete this comment when filled in.
 -->
 
 ## Overview
 
-<The direction in two or three sentences: the world it comes from, why it fits this audience, and the level (Classic / Distinctive / Bold / Experimental).>
+<The concept in two or three sentences: the idea, why it fits this audience, the track (Page / Site / Interface) and the level (Classic / Distinctive / Bold / Experimental). For Site and Interface, the four parts of the design language: structural motif, signature component, type and color, interaction grammar.>
 
 **Signature:** <the one thing a visitor remembers>
 

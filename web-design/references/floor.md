@@ -50,6 +50,7 @@ For heavy enterprise, SaaS, booking, and e-commerce builds (interactive workbenc
 | No `transition: all` | Animates properties you didn't mean to, and costs performance | `floor/transition-all` |
 | WebGL, shaders and heavy libraries only at Bold/Experimental, lazy-loaded, with a static fallback | Weight and battery; old devices | — |
 | No broken images or missing assets | A broken image destroys trust instantly | `audit/broken-image` |
+| Images live in `assets/`, resized and compressed; a first-screen image stays under about 400 KB; no multi-megabyte inline `data:` images | Heavy pages load slowly on phones and break tools | — |
 
 ## System
 
@@ -70,4 +71,4 @@ The parts browsers draw by default carry the design too. These are the cheapest 
 - `scroll-behavior: smooth` for in-page links (inside a reduced-motion query)
 - Underline offset and thickness set for links
 - Favicon and `<title>` that name the business (`floor/favicon`)
-- Custom scrollbar only if it fits the direction
+- Custom scrollbar only if it fits the concept

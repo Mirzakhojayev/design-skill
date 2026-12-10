@@ -69,7 +69,7 @@ const pw = await loadPlaywright();
 if (!pw) {
   console.error(`shot: Playwright not found. Install it once:
   cd ${here} && npm install && npx playwright install chromium
-Fallback: check the page against floor.md and slop.md by reading the code, and note "no screenshots" in the design notes.`);
+Fallback: check the page against floor.md by reading the code, and note "no screenshots" in the design notes.`);
   process.exit(2);
 }
 let browser;
@@ -92,7 +92,7 @@ const BANNED_PHRASES = [
 ];
 const DEFAULT_FONTS = ['inter', 'roboto', 'arial', 'helvetica', 'helvetica neue', 'open sans', 'system-ui', '-apple-system',
   'blinkmacsystemfont', 'segoe ui', 'sans-serif', 'serif', 'poppins'];
-// Not banned, but models reach for these first; flagged for a second look (craft-type-color.md).
+// Not banned, but models reach for these first; flagged for a second look (craft.md).
 const OVERUSED_FONTS = ['plus jakarta sans', 'cormorant', 'cormorant garamond', 'fraunces', 'syne', 'space grotesk',
   'ibm plex sans', 'ibm plex mono', 'playfair display', 'dm sans', 'manrope', 'outfit', 'sora', 'geist'];
 
@@ -285,7 +285,7 @@ function pageChecks(cfg) {
   const para = [...document.querySelectorAll('main p, p')].find((p) => visible(p) && p.textContent.trim().length > 40);
   const faces = [...new Set([face(h1), face(para)].filter(Boolean))];
   for (const f of faces) {
-    if (cfg.defaultFonts.includes(f.toLowerCase())) add('slop', 'slop/default-font', `"${f}" is a default face. Choose faces for the subject (craft-type-color.md).`);
+    if (cfg.defaultFonts.includes(f.toLowerCase())) add('slop', 'slop/default-font', `"${f}" is a default face. Choose faces for the subject (craft.md).`);
     else if (cfg.overusedFonts.includes(f.toLowerCase())) add('check', 'slop/overused-font', `"${f}" is one of the faces models reach for first. Keep it only if the direction gives a reason.`);
   }
   const gradText = shown.filter((el) => { const cs = getComputedStyle(el); return cs.backgroundClip === 'text' || cs.webkitBackgroundClip === 'text'; });
