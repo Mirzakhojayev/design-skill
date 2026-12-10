@@ -2,7 +2,7 @@
 
 Rules that hold at every level, for every page. They are measurable on purpose: each one can be checked by a script, a screenshot or a quick read of the code, not by taste. Read this before writing any UI code.
 
-The ID after each rule is what `lint.js` (static checks) or `shot.mjs` (render audit) reports. Rules without an ID are checked by you and the reviewers.
+The ID after each rule is what `lint.mjs` (static checks) or `shot.mjs` (render audit) reports. Rules without an ID are checked by you and the reviewers.
 
 ## Accessibility
 

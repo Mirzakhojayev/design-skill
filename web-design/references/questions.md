@@ -40,10 +40,10 @@ Each level changes concrete settings, so the answer changes the build, not just 
 | Type scale ratio | 1.2–1.25 | 1.25–1.333 | 1.333–1.5 | 1.5+ or deliberately extreme contrasts |
 | Display size (desktop hero) | 48–64 px | 56–88 px | 72–140 px | Whatever the concept needs, up to full-bleed type |
 | Palette | Tinted neutrals + one accent | Neutrals + one accent + one supporting color | Wider palette; color can carry whole sections | Color as a primary material; full-bleed fields, inversions |
-| Default Motion Tier | **Subtle** | **Refined** *(default)* | **Kinetic** | **Kinetic** *(full spatial motion)* |
+| Default Motion Tier | **Subtle** | **Refined** *(default)* | **Kinetic** | **Cinematic** *(Awwwards-grade)* |
 | Shaders, WebGL, 3D | No | Only if it is the signature and the subject earns it | Allowed where the subject supports it | Allowed; always with a static fallback |
 | Imagery | Clean, well-lit, conventional crops | Art-directed: consistent grade and crop | Large, cropped with intent, image-led sections | Images as composition: masks, collage, scale contrasts |
-| Words per screen | ~80 | ~60–80 | ~40–60 | As few as the concept allows |
+| Words per screen | ~60–80 (visual: ~40) | ~45–65 (visual: ~25–45) | ~35–55 (visual: ~15–30) | Visual-first (~10–25); let imagery carry the screen |
 | Risk you may take with convention | None | Small | Real | Large, but every task still completable |
 
 ### Motion tier overrides (no extra question needed)
@@ -53,7 +53,8 @@ Motion auto-maps from Q1 (defaulting to **Refined** at `Distinctive`) so the kic
 - **Static** (*"no animation"*, *"no motion"*, *"static"*): Zero decorative motion, no Hero Living Moment, instant state swaps.
 - **Subtle** (*"minimal motion"*, *"calm"*, *"subtle"*): Crisp hover/press/focus, gliding active indicators, icon morphs, calm hero entrance.
 - **Refined** *(default at `Distinctive`)*: Choreographed hero entrance, Hero Living Moment, gliding tab/pill indicators, continuous number & state transitions, calm scroll craft (photo scale/sticky sync), and tactile micro-feedback.
-- **Kinetic** (*"interactive"*, *"kinetic"*, *"motion-heavy"*, *"animated"*): Everything in Refined plus richer scroll-driven choreography, deeper parallax/sticky-stage transitions, and richer hero/canvas physics.
+- **Kinetic** (*"interactive"*, *"kinetic"*, *"animated"*): Everything in Refined plus scroll-triggered `clip-path` photo reveals, sticky chapter/media syncing, subtle parallax, and horizontal lookbook rails.
+- **Cinematic** *(default at `Experimental`, or *"Awwwards"*, *"cinematic"*, *"motion-heavy"*)*: Full Awwwards-grade choreography—masked line-by-line headline reveals, full-bleed `clip-path` photo curtain wipes (`1.12 → 1.0`), sticky full-bleed media crossfades, scroll-linked parallax depth, and hover-photo reveal indexes.
 
 The floor ([floor.md](floor.md)) is identical at every level: Experimental changes the look, never whether the page works.
 

@@ -44,7 +44,7 @@ Check the spread: if more than three of the seven share one material family (all
 
 ## 3. Three directions
 
-Pick the three strongest worlds, from different families, and develop each into a full direction—committing each to a distinct **page architecture** from [craft-layout-motion.md](https://www.google.com/search?q=craft-layout-motion.md):
+Pick the three strongest worlds, from different families, and develop each into a full direction—committing each to a distinct **page architecture** from [craft-layout-motion.md](craft-layout-motion.md):
 
 ```markdown
 ### <Direction name>

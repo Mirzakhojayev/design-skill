@@ -1,14 +1,29 @@
 # Imagery
 
-Images carry most of a website's first impression. A strong photograph or a striking built visual does more for "wow" than any amount of layout polish, and an empty box, a generic stock photo, or a crude hand-drawn SVG pretending to be a physical object undoes everything else. Give this step real effort.
+Images carry most of a website's first impression. A strong photograph, looping video plate, or striking built visual does more to sell the product than any amount of text—and an empty box, a generic stock photo, or a crude hand-drawn SVG pretending to be a physical object undoes everything else. Give this step real effort.
 
 ## Mandatory rule for physical & visual subjects
 
-Whenever the subject is physical or place-based (products, hardware, ceramics, clothing, food, architecture, interiors, art installations, venues, people), **real photography or art-directed generated imagery is mandatory** if your environment has image generation or image search.
+Whenever the subject is physical or place-based (products, hardware, gyms, ceramics, clothing, food, architecture, interiors, art installations, venues, people), **real photography, video/GIF loops, or art-directed generated imagery is mandatory** if your environment has image or media generation/search.
 
 - **Never substitute crude hand-coded SVGs for physical objects or scenes.** Flat vector rectangles or gradients standing in for a ceramic vase, a synthesizer chassis, a dish, or a concrete hall instantly read as an "AI HTML demo."
-- **Reserve inline SVG strictly for:** bespoke brand marks/logos, UI icons, technical schematics/diagrams, maps, and interactive data visualizations.
-- **Standalone single-file HTML rule:** When delivering a single self-contained HTML file with no `assets/` folder, do **not** drop photography just to keep the file text-only. Either embed compressed generated/fetched images cleanly (resize to display width, export as JPEG/WebP, inline as `data:image/...;base64,...`) or use verified direct open-license image URLs you fetched in this session.
+- **Interact through photography, not toy SVG widgets:** Never place programmer-drawn SVG rotary knobs, dials, gauges, or 2D sine-wave widgets beside studio photography (`slop/toy-svg-widget`). On physical/brand sites, interactivity should happen through the media itself: hover-to-reveal photographic lists, sticky full-bleed photo crossfades, real-photo finish/lighting swaps, or horizontal lookbook galleries.
+- **Reserve inline SVG strictly for:** bespoke brand marks/logos, UI icons, technical schematics/diagrams, maps, and genuine data charts.
+- **Standalone single-file HTML rule:** When delivering a single self-contained HTML file with no `assets/` folder, do **not** drop photography just to keep the file text-only. Embed compressed generated/fetched images cleanly (resize to display width, export as JPEG/WebP, inline as `data:image/...;base64,...`) or use verified direct open-license image URLs fetched in this session.
+
+## Visual-to-Text Density by Category
+
+Two tiny photos buried inside seven bands of paragraphs make a brand site feel like a brochure, not a flagship experience. Match visual density to the category:
+
+| Category | Target Visual Budget | Copy Balance |
+| --- | --- | --- |
+| **Brand, Gym, Product, Hospitality, Culture, Agency** | **4–6 cohesive art-directed photographs or looping video/GIF plates** covering **65–75% of the viewport** across the page (full-bleed cover, material close-up, space/action spread, lookbook strip, closing plate) | **Let imagery sell:** 1–2 razor-sharp editorial lines per visual (~25–45 words/screen at `Distinctive`, ~15–30 at `Bold`/`Experimental`). Never write 3-sentence paragraphs explaining what the photo already shows. |
+| **Heavy Software, ERP, Finance, DevTools** | **Authentic live interactive product UI** + **2–3 art-directed architectural/environmental photographs** grounding the software in the real world | Operational clarity (~45–75 words/screen); dense where tables/workflows earn it, open around editorial statements. |
+
+### Motion Media (Video, GIF & Cinematic Stills)
+
+- When the user provides video/GIF assets—or your environment supports generating short ambient video/GIF loops for a product or space—prefer muted autoplay loops (`<video autoplay muted loop playsinline poster="...">`) for hero atmosphere or product motion (pausing cleanly under `prefers-reduced-motion: reduce`).
+- In single-file HTML deliverables where full video isn't embedded, generate **multiple distinct camera angles/moments** (wide architectural shot, tight material macro, human-in-motion/editorial crop) so scrolling feels cinematic rather than static.
 
 ## Brand Mark & Logo (when none is supplied)
 
@@ -22,11 +37,11 @@ If the user provides a logo file, use it cleanly with proper padding and contras
 
 Go down this list and stop at the first that gives you images worthy of the page:
 
-1. **The user's own assets**: attached files, images already in the project, the product itself.
-2. **Image generation**, if your environment has an image-generation tool. Best when the subject is specific (this studio, this city, this product) and no real photo would match it. Generate a cohesive set of 2–4 art-directed shots sharing one lighting, camera lens, and color-grade prompt.
+1. **The user's own assets**: attached files, images/videos already in the project, the product itself.
+2. **Image or video generation**, if your environment has generation tools. Best when the subject is specific (this gym, this city, this product) and no real photo would match it. Generate a cohesive set of **4–6 art-directed shots** for brand/consumer/product sites (or **2–3** for software/enterprise) sharing one lighting, camera lens, and color-grade prompt.
 3. **Open-license image APIs**, which are built for programs to query: Openverse (`api.openverse.org/v1/images/?q=...&license_type=commercial`) and the Wikimedia Commons API. Each result carries its license and creator; credit when the license asks (CC BY, CC BY-SA).
 4. **Free photo sites** (Unsplash, Pexels): good photos, but they often block scripted downloads. Use them when you can fetch the actual image file.
-5. **Built visuals** (HTML, CSS, Canvas, WebGL, or SVG): appropriate for **software UI**, **interactive instruments/calculators**, **data diagrams/maps**, or **deliberately type-led poster heroes**—not as a shortcut to avoid sourcing photography for physical products or spaces.
+5. **Built visuals** (HTML, CSS, Canvas, WebGL, or SVG): appropriate for **software UI**, **interactive calculators**, **data diagrams/maps**, or **deliberately type-led poster heroes**—not as a shortcut to avoid sourcing photography for physical products or spaces.
 
 **Paid or licensed stock (Getty, Adobe Stock, Shutterstock and similar) only when the user explicitly asks.** Don't suggest it, and don't use watermarked previews.
 
@@ -37,7 +52,7 @@ Finding a photo page is not the same as having the image. Before you plan around
 - **Download it into `assets/` and check it's an image.** If the file turns out to be an HTML page ("checking your browser", a login, an error), the site blocked the download. Don't try to get around the block; move to the next source.
 - **Go easy on any one site.** Download a few candidates, not dozens in a burst. Open-license APIs rate-limit fast and start returning error pages.
 - **Look at every candidate** before accepting it (view it, or make a contact sheet of several). A title or search snippet tells you nothing about crop, light or what's in the background.
-- **Resize to the slot.** Save roughly twice the largest display width (about 1600–2400 px for a full-width image, 1000–1200 px for a half-width one; for base64-embedded standalone HTML, compress cleanly to ~800–1400 px JPEG/WebP so the file stays fast).
+- **Resize to the slot.** Save roughly twice the largest display width (about 1600–2400 px for a full-width image, 1000–1200 px for a half-width one; for base64-embedded standalone HTML, compress cleanly to ~900–1400 px JPEG/WebP so 4–6 rich photos still load fast).
 
 ## Reject off-brief photos
 

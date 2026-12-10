@@ -1,7 +1,7 @@
 #!/usr/bin/env node
 /**
- * web-design skill linter (v0.9.0)
- * Zero-dependency Node 18+ static checker for floor.md & slop.md rules.
+ * web-design skill linter (v0.9.5)
+ * Zero-dependency Node 18+ static checker for floor.md, slop.md & copy.md rules.
  *
  * Usage:
  *   node scripts/lint.mjs <file.html> [--allow slop/violet,slop/eyebrow] [--json]
@@ -49,6 +49,7 @@ function lintHtml(filePath) {
   const raw = fs.readFileSync(filePath, 'utf8');
   const css = extractStyles(raw);
   const markup = stripScriptAndStyle(raw);
+  const visibleText = markup.replace(/<[^>]+>/g, ' ').replace(/\s+/g, ' ');
   const findings = [];
 
   const add = (tier, id, message, detail = '') => {
@@ -140,7 +141,29 @@ function lintHtml(filePath) {
     add('slop', 'slop/sparkle', 'Sparkle emoji or "AI-powered" badge detected.');
   }
 
-  // 10. slop/nested-cards (heuristic: card/tile grid nested inside another card class)
+  // 10. slop/toy-svg-widget (large programmer-drawn SVG rotary dials, gauges, knobs, sine waves beside photography)
+  const svgTags = [...markup.matchAll(/<svg\b([^>]*)>([\s\S]*?)<\/svg>/gi)];
+  const hasToySvg = svgTags.some(([, attrs, inner]) => {
+    const isBrandMark = /(logo|mark|brand|emblem|badge|wordmark)/i.test(attrs);
+    if (isBrandMark) return false;
+    const isToyNamed = /(dial|knob|gauge|rotary|slider-svg|sine|oscilloscope|spectrum|meter-arc)/i.test(attrs + ' ' + inner);
+    const vbMatch = attrs.match(/viewBox=["']\s*0\s+0\s+(\d+(?:\.\d+)?)\s+(\d+(?:\.\d+)?)\s*["']/i);
+    const vbMax = vbMatch ? Math.max(Number(vbMatch[1]), Number(vbMatch[2])) : 0;
+    const hasArcOrDialShapes = (inner.match(/<(circle|path|line)\b/gi) || []).length >= 6 && /stroke-dasharray/i.test(inner);
+    return isToyNamed || (vbMax >= 160 && hasArcOrDialShapes);
+  });
+  if (hasToySvg) {
+    add('slop', 'slop/toy-svg-widget', 'Programmer-drawn SVG dial/knob/gauge widget detected. Replace with real photography, clean typography, or subtle CSS/editorial interaction.');
+  }
+
+  // 11. slop/ai-copy-cliche (banned B2B/SaaS AI buzzwords from copy.md)
+  const clicheRe = /\b(single source of truth|mission-critical|deterministic core|unlock the power|reimagine|seamlessly|elevate your|cutting-edge|next-generation|supercharge your)\b/gi;
+  const clicheMatches = [...new Set((visibleText.match(clicheRe) || []).map(s => s.toLowerCase()))];
+  if (clicheMatches.length > 0) {
+    add('slop', 'slop/ai-copy-cliche', `AI copy cliché(s) detected: ${clicheMatches.join(', ')}. Rewrite in concrete domain language.`);
+  }
+
+  // 12. slop/nested-cards (heuristic: card/tile grid nested inside another card class)
   if (/class=["'][^"']*card[^"']*["'][^>]*>[\s\S]{0,900}class=["'][^"']*(card|cap-item|mini-card)[^"']*["']/i.test(markup)) {
     add('check', 'slop/nested-cards', 'Possible nested cards detected (card inside card). Prefer flat-first hairline grids or tonal bands.');
   }
