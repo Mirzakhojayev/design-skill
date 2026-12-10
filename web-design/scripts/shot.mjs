@@ -7,6 +7,11 @@
 //
 // Usage:
 //   node shot.mjs <file-or-url> [--out dir] [--widths 1440,390] [--hero] [--wait ms] [--allow id,id] [--json]
+//   node shot.mjs --sheet <sketch-a> <sketch-b> [<sketch-c> ...] [--out dir] [--wait ms]
+//
+//   --sheet   compare sketches: writes sheet.png (each sketch's first screen at 1440 and 390,
+//             side by side, labelled A, B, C...) and thumbs.png (the same at thumbnail size,
+//             for the thumbnail test). No checks are run on sketches.
 //
 //   --out     where screenshots and audit.json go (default .web-design/shots)
 //   --widths  comma-separated viewport widths (default 1440,390)
@@ -27,7 +32,7 @@ import { createRequire } from 'node:module';
 
 const args = process.argv.slice(2);
 if (args.length === 0 || args.includes('--help') || args.includes('-h')) {
-  console.log('Usage: node shot.mjs <file-or-url> [--out dir] [--widths 1440,390] [--hero] [--wait ms] [--allow id,id] [--json]');
+  console.log('Usage: node shot.mjs <file-or-url> [--out dir] [--widths 1440,390] [--hero] [--wait ms] [--allow id,id] [--json]\n       node shot.mjs --sheet <sketch-a> <sketch-b> [<sketch-c> ...] [--out dir]');
   process.exit(args.length === 0 ? 2 : 0);
 }
 function opt(name, fallback) {
@@ -35,8 +40,12 @@ function opt(name, fallback) {
   return i >= 0 && args[i + 1] && !args[i + 1].startsWith('--') ? args[i + 1] : fallback;
 }
 const valued = ['--out', '--widths', '--wait', '--allow'];
-const target = args.find((a, i) => !a.startsWith('--') && !valued.includes(args[i - 1]));
-const outDir = path.resolve(opt('--out', '.web-design/shots'));
+const targets = args.filter((a, i) => !a.startsWith('--') && !valued.includes(args[i - 1]));
+const sheetMode = args.includes('--sheet');
+const target = targets[0];
+if (!target) { console.error('shot: give a file or URL'); process.exit(2); }
+if (sheetMode && targets.length < 2) { console.error('shot: --sheet needs at least two sketches'); process.exit(2); }
+const outDir = path.resolve(opt('--out', sheetMode ? '.web-design/sketches' : '.web-design/shots'));
 const widths = opt('--widths', '1440,390').split(',').map((w) => parseInt(w, 10)).filter((w) => w > 0);
 const heroOnly = args.includes('--hero');
 const extraWait = parseInt(opt('--wait', '1200'), 10);
@@ -44,12 +53,13 @@ const allowed = new Set(opt('--allow', '').split(',').map((s) => s.trim()).filte
 const asJson = args.includes('--json');
 const MAX_SCREENS = 14;
 
-let url = target;
-if (!/^https?:\/\//i.test(target) && !/^file:/i.test(target)) {
-  const abs = path.resolve(target);
-  if (!fs.existsSync(abs)) { console.error(`shot: ${target} not found`); process.exit(2); }
-  url = pathToFileURL(fs.statSync(abs).isDirectory() ? path.join(abs, 'index.html') : abs).href;
+function toUrl(t) {
+  if (/^https?:\/\//i.test(t) || /^file:/i.test(t)) return t;
+  const abs = path.resolve(t);
+  if (!fs.existsSync(abs)) { console.error(`shot: ${t} not found`); process.exit(2); }
+  return pathToFileURL(fs.statSync(abs).isDirectory() ? path.join(abs, 'index.html') : abs).href;
 }
+const url = toUrl(target);
 
 // ---------- load Playwright ----------
 const here = path.dirname(fileURLToPath(import.meta.url));
@@ -82,6 +92,48 @@ if (!browser) {
 }
 
 fs.mkdirSync(outDir, { recursive: true });
+
+// ---------- --sheet: sketches side by side, plus thumbnails ----------
+if (sheetMode) {
+  const wait = parseInt(opt('--wait', '1500'), 10);
+  const letters = 'ABCDEFGH';
+  const shots = [];
+  for (const [i, t] of targets.entries()) {
+    const one = { label: letters[i] || String(i + 1), name: path.basename(t) };
+    for (const [w, h] of [[1440, 900], [390, 844]]) {
+      const ctx = await browser.newContext({ viewport: { width: w, height: h } });
+      const page = await ctx.newPage();
+      try { await page.goto(toUrl(t), { waitUntil: 'networkidle', timeout: 30000 }); } catch { await page.goto(toUrl(t), { waitUntil: 'load', timeout: 30000 }); }
+      await page.evaluate(() => document.fonts.ready);
+      await page.waitForTimeout(wait);
+      one[w] = (await page.screenshot()).toString('base64');
+      await ctx.close();
+    }
+    shots.push(one);
+  }
+  const compose = async (html, width, file) => {
+    const ctx = await browser.newContext({ viewport: { width, height: 60 } });
+    const page = await ctx.newPage();
+    await page.setContent(html, { waitUntil: 'load' });
+    await page.screenshot({ path: path.join(outDir, file), fullPage: true });
+    await ctx.close();
+  };
+  const css = 'body{margin:0;padding:24px;background:#2b2b2b;color:#eee;font:600 18px/1.2 system-ui,sans-serif}' +
+    '.row{display:flex;gap:24px;align-items:flex-start}.col{display:flex;flex-direction:column;gap:12px}' +
+    '.lab span{font-weight:400;opacity:.7;margin-left:8px}img{display:block;box-shadow:0 0 0 1px #555}';
+  const n = shots.length;
+  await compose(`<style>${css}</style><div class="row">${shots.map((s) => `<div class="col"><div class="lab">${s.label}<span>${s.name}</span></div>` +
+    `<img src="data:image/png;base64,${s[1440]}" width="720" height="450"><img src="data:image/png;base64,${s[390]}" width="195" height="422"></div>`).join('')}</div>`,
+  n * 720 + (n - 1) * 24 + 48, 'sheet.png');
+  await compose(`<style>${css}</style><div class="row">${shots.map((s) => `<div class="col"><div class="lab">${s.label}</div>` +
+    `<img src="data:image/png;base64,${s[1440]}" width="300" height="188"></div>`).join('')}</div>`,
+  n * 300 + (n - 1) * 24 + 48, 'thumbs.png');
+  await browser.close();
+  console.log(`shot: compared ${n} sketches (${shots.map((s) => `${s.label} = ${s.name}`).join(', ')})`);
+  console.log(`  ${path.join(path.relative(process.cwd(), outDir) || '.', 'sheet.png')}   first screens at 1440 (top) and 390 (below)`);
+  console.log(`  ${path.join(path.relative(process.cwd(), outDir) || '.', 'thumbs.png')}  the same at thumbnail size, for the thumbnail test`);
+  process.exit(0);
+}
 
 // Words from copy.md's banned list. Matched in the visible text only.
 const BANNED_PHRASES = [
